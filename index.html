@@ -317,7 +317,7 @@ b.onclick=()=>set(!document.body.classList.contains("blur"));
 try{if(localStorage.getItem("od_blur")==="1")set(true)}catch(e){}})();
 
 (function(){const U="http://127.0.0.1:8765/colors";
-async function poll(){let n=null;try{const r=await fetch(U,{cache:"no-store"});const j=await r.json();if(j&&j.on&&Array.isArray(j.active)){const a=j.active.filter(c=>ALL[c]);if(a.length)n=a}}catch(e){}
+async function poll(){let n=null;try{const r=await fetch(U,{cache:"no-store",mode:"cors",targetAddressSpace:"loopback"});const j=await r.json();if(j&&j.on&&Array.isArray(j.active)){const a=j.active.filter(c=>ALL[c]);if(a.length)n=a}}catch(e){}
 if(JSON.stringify(n)!==JSON.stringify(EXT)){EXT=n;render()}}
 poll();setInterval(poll,1500)})();
 </script></body></html>

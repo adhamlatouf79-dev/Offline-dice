@@ -316,8 +316,9 @@ $("spin").onclick=()=>{if(busy)return;const L=names();if(L.length<2)return;busy=
 b.onclick=()=>set(!document.body.classList.contains("blur"));
 try{if(localStorage.getItem("od_blur")==="1")set(true)}catch(e){}})();
 
-(function(){const U="http://127.0.0.1:8765/colors";
-async function poll(){let n=null;try{const r=await fetch(U,{cache:"no-store",mode:"cors",targetAddressSpace:"loopback"});const j=await r.json();if(j&&j.on&&Array.isArray(j.active)){const a=j.active.filter(c=>ALL[c]);if(a.length)n=a}}catch(e){}
-if(JSON.stringify(n)!==JSON.stringify(EXT)){EXT=n;render()}}
-poll();setInterval(poll,1500)})();
+(function(){const U="http://127.0.0.1:8765/colors";let busy=null;
+function poll(){if(busy)return busy;busy=(async()=>{let n,ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),900);try{const r=await fetch(U,{cache:"no-store",mode:"cors",targetAddressSpace:"loopback",signal:c.signal});const j=await r.json();ok=true;n=null;if(j&&j.on&&Array.isArray(j.active)){const a=j.active.filter(x=>ALL[x]);if(a.length)n=a}}catch(e){}clearTimeout(t);
+if(ok&&JSON.stringify(n)!==JSON.stringify(EXT)){EXT=n;render()}busy=null})();return busy}
+const b=$("roll"),o=b.onclick;b.onclick=async function(e){await poll();return o.call(this,e)};
+poll();setInterval(poll,700);window.addEventListener("focus",poll);document.addEventListener("visibilitychange",poll)})();
 </script></body></html>

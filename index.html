@@ -311,7 +311,7 @@ $("spin").onclick=()=>{if(busy)return;const L=names();if(L.length<2)return;busy=
  $("wheel").style.transform=`rotate(${rot}deg)`;setTimeout(()=>{$("win").textContent="🎉 "+L[i];busy=false},5200)};
 
 (function(){const b=$("blurbtn");function set(on){document.body.classList.toggle("blur",on);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");try{localStorage.setItem("od_blur",on?"1":"0")}catch(e){}}
-b.onclick=()=>{const on=!document.body.classList.contains("blur");set(on);try{const d=document,e=d.documentElement;if(on){const f=e.requestFullscreen||e.webkitRequestFullscreen;if(f){const p=f.call(e);if(p&&p.catch)p.catch(()=>{})}}else if(d.fullscreenElement||d.webkitFullscreenElement){const x=d.exitFullscreen||d.webkitExitFullscreen;if(x){const p=x.call(d);if(p&&p.catch)p.catch(()=>{})}}}catch(_){}};
+b.onclick=()=>set(!document.body.classList.contains("blur"));
 try{if(localStorage.getItem("od_blur")==="1")set(true)}catch(e){}})();
 
 (function(){const U="http://127.0.0.1:8765/colors";let busy=null,seen=false;

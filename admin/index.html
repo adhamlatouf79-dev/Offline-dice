@@ -94,10 +94,10 @@ function load(){try{const j=JSON.parse(localStorage.getItem(K)||"null");if(j&&Ar
 function save(){try{localStorage.setItem(K,JSON.stringify({on:st.on,excluded:st.excluded}))}catch(e){}push()}
 const RB="odice-k7q2x9m4";let CH=null,lastPing=0;
 const gate=document.getElementById("gate");function gsync(){gate.style.display=CH?"none":"flex"}
-$("#go").onclick=()=>{CH="app";gsync();push();rget()};
+$("#go").onclick=()=>{CH="app";lastSite=Date.now();gsync();push();rget()};
 function rsend(t,o){try{fetch("https://ntfy.sh/"+t,{method:"POST",body:JSON.stringify(o)}).catch(()=>{})}catch(e){}}
-function push(){if(CH)rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded})}
-async function rget(){if(!CH)return;try{const r=await fetch("https://ntfy.sh/"+RB+"-app-p/json?poll=1&since=all",{cache:"no-store"});const L=(await r.text()).trim().split("\n").filter(Boolean);for(const l of L){try{const m=JSON.parse(l);if(m.event==="message")lastPing=Math.max(lastPing,m.time*1000)}catch(e){}}}catch(e){}}
+let lastSite=0;function push(){if(CH)rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded,t:Date.now()})}
+async function rget(){if(!CH)return;try{const r=await fetch("https://ntfy.sh/"+RB+"-app-p/json?poll=1&since=latest",{cache:"no-store"});const L=(await r.text()).trim().split("\n").filter(Boolean);for(const l of L){try{const m=JSON.parse(l);if(m.event==="message")lastPing=Math.max(lastPing,m.time*1000)}catch(e){}}}catch(e){}}
 function ping(){let t=0;try{t=+localStorage.getItem("od_ping")||0}catch(e){}st.site=Date.now()-Math.max(t,lastPing)<20000}
 st=Object.assign(load(),{site:false});
 $("#sw").onclick=()=>{st.on=!st.on;save();paint()};
@@ -113,7 +113,7 @@ grid.onclick=e=>{
 };
 addEventListener("storage",e=>{if(e.key===K){const l=load();st.on=l.on;st.excluded=l.excluded;paint()}});
 function tick(){ping();paint()}
-gsync();tick();setInterval(tick,1000);rget();setInterval(rget,5000);gsync();setInterval(push,300000);
+gsync();tick();setInterval(tick,1000);rget();setInterval(rget,5000);gsync();setInterval(()=>{if(!CH)return;if(st.site)lastSite=Date.now();if(Date.now()-lastSite<=150000)push()},5000);
 let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#inst").style.display="block"});
 $("#inst").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("#inst").style.display="none"};
 addEventListener("appinstalled",()=>{$("#inst").style.display="none"});

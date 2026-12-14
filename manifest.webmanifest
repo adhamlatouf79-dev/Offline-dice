@@ -2,7 +2,7 @@
  "name": "Offline Dice - Couleurs",
  "short_name": "Couleurs",
  "start_url": "admin.html",
- "scope": "./",
+ "scope": "admin.html",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#0a0a16",
@@ -26,5 +26,6 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "id": "admin.html"
 }

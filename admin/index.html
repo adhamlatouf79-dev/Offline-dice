@@ -108,5 +108,5 @@ tick();setInterval(tick,1000);
 let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#inst").style.display="block"});
 $("#inst").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("#inst").style.display="none"};
 addEventListener("appinstalled",()=>{$("#inst").style.display="none"});
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{scope:"admin.html"}).catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a16">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>OFFLINE DICE - Couleurs</title>
+<style>
+:root{--bg1:#0a0a16;--bg2:#1b1033;--card:#14141f;--line:#2b2b3d;--txt:#f4f4ff;--mut:#8b8ba3;--ok:#35e07a;--warn:#ffb020}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--txt);
+ background:radial-gradient(900px 500px at 50% -10%,#3a1d7a55,transparent 60%),radial-gradient(700px 500px at 100% 100%,#0a4a6a44,transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2));
+ padding:max(26px,env(safe-area-inset-top)) 20px max(30px,env(safe-area-inset-bottom));user-select:none}
+.wrap{max-width:520px;margin:0 auto}
+header{text-align:center;margin-bottom:18px}
+h1{margin:0;font-size:34px;font-weight:900;letter-spacing:3px;
+ background:linear-gradient(180deg,#fff7a8,#ffc400 55%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 0 #5a2c00)}
+.sub{margin-top:4px;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--mut);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut);transition:.3s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px var(--warn);transition:.3s}
+.chip.on{color:#c9ffe0;border-color:#1f6a43}
+.chip.on i{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.power{display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px 0 26px}
+.sw{position:relative;width:190px;height:84px;border-radius:999px;border:0;cursor:pointer;padding:0;
+ background:linear-gradient(#2a2a3a,#1b1b28);box-shadow:inset 0 4px 10px #000a,0 0 0 3px #34344a;transition:.35s}
+.sw .lab{position:absolute;top:50%;transform:translateY(-50%);font-weight:900;font-size:26px;letter-spacing:2px;transition:.35s}
+.sw .lab.l{left:26px;color:#06210f;opacity:0}
+.sw .lab.r{right:24px;color:#6a6a82}
+.sw .knob{position:absolute;top:8px;left:8px;width:68px;height:68px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff,#c8c8d8 60%,#8a8aa0);box-shadow:0 6px 12px #000a;transition:.35s cubic-bezier(.3,1.4,.5,1)}
+.sw.on{background:linear-gradient(#4dff94,#18b857);box-shadow:inset 0 4px 10px #0006,0 0 0 3px #1f9d55,0 0 40px #35e07a77}
+.sw.on .knob{left:calc(100% - 76px)}
+.sw.on .lab.l{opacity:1}.sw.on .lab.r{opacity:0}
+.hint{font-size:13px;color:var(--mut);text-align:center;min-height:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;transition:.3s}
+.grid.off{opacity:.35;pointer-events:none;filter:saturate(.4)}
+.card{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.sq{position:relative;aspect-ratio:1;border-radius:22px;background:var(--c);overflow:hidden;
+ box-shadow:0 10px 24px -6px var(--c),inset 0 -8px 0 #0003,inset 0 0 0 3px #ffffff55;transition:.3s}
+.sq::before{content:"";position:absolute;left:10%;top:8%;width:55%;height:26%;border-radius:50%;background:linear-gradient(#ffffff88,#fff0);transform:rotate(-12deg)}
+.sq::after{content:"";position:absolute;left:50%;top:50%;width:20%;height:20%;margin:-10%;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0003}
+.nm{text-align:center;font-weight:800;font-size:14px;letter-spacing:2px;color:var(--c);text-shadow:0 2px 0 #000a;-webkit-text-stroke:.6px #0008}
+.box{height:54px;border-radius:16px;border:3px solid #3a3a52;background:#0e0e18;cursor:pointer;position:relative;transition:.2s;box-shadow:inset 0 3px 8px #000a}
+.box:hover{border-color:#6b6b92}
+.box::before,.box::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:5px;margin:-2.5px -15px;border-radius:3px;background:#ff3b4e;opacity:0;transform:rotate(45deg) scale(.3);transition:.2s;box-shadow:0 0 12px #ff3b4eaa}
+.box::after{transform:rotate(-45deg) scale(.3)}
+.card.ex .box{border-color:#ff3b4e;background:#2a0d12}
+.card.ex .box::before{opacity:1;transform:rotate(45deg) scale(1)}
+.card.ex .box::after{opacity:1;transform:rotate(-45deg) scale(1)}
+.card.ex .sq{filter:grayscale(1) brightness(.4);box-shadow:none}
+.card.ex .nm{color:#6d6d86;text-decoration:line-through}
+.sum{margin-top:24px;text-align:center;font-size:15px;font-weight:700;color:#d8d8ee}
+.sum b{color:#ffd400}
+.msg{margin-top:8px;text-align:center;min-height:20px;font-size:13px;color:#ff8a96;font-weight:600}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.inst{display:none;margin:18px auto 0;padding:10px 20px;border-radius:999px;border:2px solid #3a3a52;background:#14141f;color:#f4f4ff;font:700 14px inherit;cursor:pointer}
+footer{margin-top:22px;text-align:center;font-size:12px;color:#5f5f78}
+</style></head><body><div class="wrap">
+<header><h1>OFFLINE DICE</h1><div class="sub">Contrôle des couleurs</div>
+ <div class="chip" id="chip"><i></i><span id="chipt">En attente du site...</span></div></header>
+<div class="power"><button class="sw" id="sw" aria-label="On / Off"><span class="lab l">ON</span><span class="lab r">OFF</span><span class="knob"></span></button>
+ <div class="hint" id="hint"></div></div>
+<div class="grid" id="grid"></div>
+<div class="sum" id="sum"></div><div class="msg" id="msg"></div>
+<button class="inst" id="inst">Installer l'application</button>
+<footer>Clique la case sous une couleur pour la retirer du site (croix rouge).</footer>
+</div>
+<script>
+const COLORS=[["Red", "ROUGE", "#ff0000"], ["Orange", "ORANGE", "#ffa500"], ["Yellow", "JAUNE", "#ffd800"], ["Green", "VERT", "#1a9b1a"], ["Blue", "BLEU", "#1a1aff"], ["Purple", "VIOLET", "#8a1fa8"]];
+let st={on:true,excluded:[],site:false};
+const $=s=>document.querySelector(s);
+const grid=$("#grid");
+grid.innerHTML=COLORS.map(c=>`<div class="card" data-id="${c[0]}" style="--c:${c[2]}"><div class="sq"></div><div class="nm">${c[1]}</div><button class="box" aria-label="Exclure ${c[1]}"></button></div>`).join("");
+function paint(){
+ $("#sw").classList.toggle("on",st.on);
+ grid.classList.toggle("off",!st.on);
+ $("#hint").textContent=st.on?"Le site utilise tes couleurs.":"Admin coupé : le site utilise toutes les couleurs.";
+ document.querySelectorAll(".card").forEach(e=>e.classList.toggle("ex",st.excluded.includes(e.dataset.id)));
+ const n=COLORS.length-st.excluded.length;
+ $("#sum").innerHTML=st.on?`<b>${n}</b> couleur${n>1?"s":""} active${n>1?"s":""} sur ${COLORS.length}`:"Admin désactivé";
+ $("#chip").classList.toggle("on",st.site);
+ $("#chipt").textContent=st.site?"Site connecté":"En attente du site...";
+}
+function flash(t){const m=$("#msg");m.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>m.textContent="",2200)}
+const K="od_admin";
+function load(){try{const j=JSON.parse(localStorage.getItem(K)||"null");if(j&&Array.isArray(j.excluded))return{on:j.on!==false,excluded:j.excluded.filter(x=>COLORS.some(c=>c[0]===x))}}catch(e){}return{on:true,excluded:[]}}
+function save(){try{localStorage.setItem(K,JSON.stringify({on:st.on,excluded:st.excluded}))}catch(e){}}
+function ping(){let t=0;try{t=+localStorage.getItem("od_ping")||0}catch(e){}st.site=Date.now()-t<5000}
+st=Object.assign(load(),{site:false});
+$("#sw").onclick=()=>{st.on=!st.on;save();paint()};
+grid.onclick=e=>{
+ const card=e.target.closest(".card");if(!card||!e.target.closest(".box"))return;
+ const id=card.dataset.id;let ex=st.excluded.slice();
+ if(ex.includes(id))ex=ex.filter(x=>x!==id);
+ else{
+  if(ex.length>=COLORS.length-1){card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");flash("Garde au moins une couleur active.");return}
+  ex.push(id);
+ }
+ st.excluded=ex;save();paint();
+};
+addEventListener("storage",e=>{if(e.key===K){const l=load();st.on=l.on;st.excluded=l.excluded;paint()}});
+function tick(){ping();paint()}
+tick();setInterval(tick,1000);
+let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#inst").style.display="block"});
+$("#inst").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("#inst").style.display="none"};
+addEventListener("appinstalled",()=>{$("#inst").style.display="none"});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>

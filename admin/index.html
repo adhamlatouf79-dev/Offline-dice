@@ -99,7 +99,7 @@ function rsend(t,o){try{fetch("https://ntfy.sh/"+t,{method:"POST",body:JSON.stri
 let lastSite=0;function push(){if(CH)rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded,t:Date.now()})}
 async function rget(){if(!CH)return;try{const r=await fetch("https://ntfy.sh/"+RB+"-app-p/json?poll=1&since=latest",{cache:"no-store"});const L=(await r.text()).trim().split("\n").filter(Boolean);for(const l of L){try{const m=JSON.parse(l);if(m.event==="message")lastPing=Math.max(lastPing,m.time*1000)}catch(e){}}}catch(e){}}
 function ping(){let t=0;try{t=+localStorage.getItem("od_ping")||0}catch(e){}st.site=Date.now()-Math.max(t,lastPing)<60000}
-st=Object.assign(load(),{site:false});
+st={on:true,excluded:[],site:false};save();
 $("#sw").onclick=()=>{st.on=!st.on;save();paint()};
 grid.onclick=e=>{
  const card=e.target.closest(".card");if(!card||!e.target.closest(".box"))return;
@@ -113,7 +113,7 @@ grid.onclick=e=>{
 };
 addEventListener("storage",e=>{if(e.key===K){const l=load();st.on=l.on;st.excluded=l.excluded;paint()}});
 function tick(){ping();paint()}
-gsync();tick();setInterval(tick,1000);rget();setInterval(rget,5000);gsync();setInterval(()=>{if(!CH)return;if(st.site)lastSite=Date.now();if(Date.now()-lastSite<=150000)push()},5000);
+gsync();tick();setInterval(tick,1000);rget();setInterval(rget,10000);gsync();setInterval(()=>{if(!CH)return;if(st.site)lastSite=Date.now();if(Date.now()-lastSite<=150000)push()},10000);
 let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#inst").style.display="block"});
 $("#inst").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("#inst").style.display="none"};
 addEventListener("appinstalled",()=>{$("#inst").style.display="none"});

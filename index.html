@@ -364,12 +364,8 @@ qa("#lm button").forEach(b=>b.onclick=e=>{e.stopPropagation();LANG=b.dataset.l;t
 if(LANG!=="fr")apply();else qa("#lm button").forEach(b=>b.classList.toggle("cur",b.dataset.l===LANG));
 })();
 (function(){const U="http://127.0.0.1:8765/colors";let busy=null,seen=false;
-function loc(){try{const j=JSON.parse(localStorage.getItem("od_admin")||"null");if(j&&j.on&&Array.isArray(j.excluded)){const a=Object.keys(ALL).filter(x=>!j.excluded.includes(x));if(a.length)return a}}catch(e){}return null}
-function put(n){if(JSON.stringify(n)!==JSON.stringify(EXT)){EXT=n;render()}}
 function poll(){if(busy)return busy;busy=(async()=>{let n,ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),1500);try{const r=await fetch(U,{cache:"no-store",mode:"cors",targetAddressSpace:"loopback",signal:c.signal});const j=await r.json();ok=true;seen=true;n=null;if(j&&j.on&&Array.isArray(j.active)){const a=j.active.filter(x=>ALL[x]);if(a.length)n=a}}catch(e){}clearTimeout(t);
-try{localStorage.setItem("od_ping",String(Date.now()))}catch(e){}
-if(ok)put(n);else if(!seen)put(loc());busy=null})();return busy}
-const b=$("roll"),o=b.onclick;b.onclick=async function(e){if(seen)await Promise.race([poll(),new Promise(r=>setTimeout(r,250))]);else put(loc());return o.call(this,e)};
-addEventListener("storage",e=>{if(e.key==="od_admin"&&!seen)put(loc())});
+if(ok&&JSON.stringify(n)!==JSON.stringify(EXT)){EXT=n;render()}busy=null})();return busy}
+const b=$("roll"),o=b.onclick;b.onclick=async function(e){if(seen)await Promise.race([poll(),new Promise(r=>setTimeout(r,250))]);return o.call(this,e)};
 poll();setInterval(poll,700);window.addEventListener("focus",poll);document.addEventListener("visibilitychange",poll)})();
 </script></body></html>

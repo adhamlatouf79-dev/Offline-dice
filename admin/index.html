@@ -62,7 +62,7 @@ footer{margin-top:22px;text-align:center;font-size:12px;color:#5f5f78}
 #gate{position:fixed;inset:0;z-index:99999;background:#0b0b14;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:system-ui,sans-serif}
 #gate h1{color:#f4f4ff;margin:0;font-size:clamp(26px,7vw,44px);letter-spacing:.12em}
 #gate .gb{display:flex;gap:16px}#gate button{min-width:130px;padding:18px 26px;border-radius:16px;border:2px solid #3a3a52;background:#14141f;color:#f4f4ff;font:800 24px system-ui;cursor:pointer}
-#gate button:active{transform:scale(.96);border-color:#8a1fa8}</style></head><body><div id="gate"><h1>NUMÉROTAGE</h1><div class="gb"><button data-c="nasa">NASA</button><button data-c="tx">TX</button></div></div><div class="wrap">
+#gate button:active{transform:scale(.96);border-color:#8a1fa8}</style></head><body><div id="gate"><div class="gb"><button id="go">LANCER</button></div></div><div class="wrap">
 <header><h1>OFFLINE DICE</h1><div class="sub" id="sub" style="cursor:pointer">Contrôle des couleurs</div>
  <div class="chip" id="chip"><i></i><span id="chipt">En attente du site...</span></div></header>
 <div class="power"><button class="sw" id="sw" aria-label="On / Off"><span class="lab l">ON</span><span class="lab r">OFF</span><span class="knob"></span></button>
@@ -92,14 +92,12 @@ function flash(t){const m=$("#msg");m.textContent=t;clearTimeout(flash.t);flash.
 const K="od_admin";
 function load(){try{const j=JSON.parse(localStorage.getItem(K)||"null");if(j&&Array.isArray(j.excluded))return{on:j.on!==false,excluded:j.excluded.filter(x=>COLORS.some(c=>c[0]===x))}}catch(e){}return{on:true,excluded:[]}}
 function save(){try{localStorage.setItem(K,JSON.stringify({on:st.on,excluded:st.excluded}))}catch(e){}push()}
-const RB="odice-k7q2x9m4";let CH=null,lastPing=0;try{CH=localStorage.getItem("od_ch")}catch(e){}
-const gate=document.getElementById("gate");
-function gsync(){gate.style.display=CH?"none":"flex";$("#sub").textContent="Contrôle des couleurs"+(CH?" · "+CH.toUpperCase():"")}
-gate.onclick=e=>{const b=e.target.closest("button");if(!b)return;CH=b.dataset.c;try{localStorage.setItem("od_ch",CH)}catch(x){}gsync();push();rget()};
-$("#sub").onclick=()=>{CH=null;try{localStorage.removeItem("od_ch")}catch(e){}gsync()};
+const RB="odice-k7q2x9m4";let CH=null,lastPing=0;
+const gate=document.getElementById("gate");function gsync(){gate.style.display=CH?"none":"flex"}
+$("#go").onclick=()=>{CH="app";gsync();push();rget()};
 function rsend(t,o){try{fetch("https://ntfy.sh/"+t,{method:"POST",body:JSON.stringify(o)}).catch(()=>{})}catch(e){}}
 function push(){if(CH)rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded})}
-async function rget(){if(!CH)return;try{const r=await fetch("https://ntfy.sh/"+RB+"-"+CH+"-p/json?poll=1&since=all",{cache:"no-store"});const L=(await r.text()).trim().split("\n").filter(Boolean);for(const l of L){try{const m=JSON.parse(l);if(m.event==="message")lastPing=Math.max(lastPing,m.time*1000)}catch(e){}}}catch(e){}}
+async function rget(){if(!CH)return;try{const r=await fetch("https://ntfy.sh/"+RB+"-app-p/json?poll=1&since=all",{cache:"no-store"});const L=(await r.text()).trim().split("\n").filter(Boolean);for(const l of L){try{const m=JSON.parse(l);if(m.event==="message")lastPing=Math.max(lastPing,m.time*1000)}catch(e){}}}catch(e){}}
 function ping(){let t=0;try{t=+localStorage.getItem("od_ping")||0}catch(e){}st.site=Date.now()-Math.max(t,lastPing)<20000}
 st=Object.assign(load(),{site:false});
 $("#sw").onclick=()=>{st.on=!st.on;save();paint()};
@@ -115,7 +113,7 @@ grid.onclick=e=>{
 };
 addEventListener("storage",e=>{if(e.key===K){const l=load();st.on=l.on;st.excluded=l.excluded;paint()}});
 function tick(){ping();paint()}
-gsync();tick();setInterval(tick,1000);rget();setInterval(rget,5000);push();setInterval(push,300000);
+gsync();tick();setInterval(tick,1000);rget();setInterval(rget,5000);gsync();setInterval(push,300000);
 let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#inst").style.display="block"});
 $("#inst").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("#inst").style.display="none"};
 addEventListener("appinstalled",()=>{$("#inst").style.display="none"});

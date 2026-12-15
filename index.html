@@ -129,31 +129,31 @@ body.blur #last .die{filter:blur(4px)}
 #vf::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(140,190,255,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(140,190,255,.06) 1px,transparent 1px) 0 0/40px 40px;-webkit-mask-image:radial-gradient(85% 65% at 50% 45%,#000 25%,transparent 100%);mask-image:radial-gradient(85% 65% at 50% 45%,#000 25%,transparent 100%)}
 @keyframes vaur{0%{transform:translate(0,0) scale(1)}100%{transform:translate(2%,-2%) scale(1.06)}}
 #vf.on{display:flex}
-#vf .vb{position:relative;z-index:1;width:100%;max-width:440px;padding:34px 26px 30px;border-radius:28px;background:linear-gradient(165deg,#0d1636ee,#070b1fee);border:1.5px solid #5a8fff55;box-shadow:0 24px 70px -18px #000,0 0 70px -16px #2f7bffaa;backdrop-filter:blur(14px);animation:vpop .35s ease-out}
+#vf .vb{position:relative;z-index:1;width:100%;max-width:540px;padding:46px 30px 38px;border-radius:32px;background:linear-gradient(165deg,#0d1636ee,#070b1fee);border:1.5px solid #5a8fff55;box-shadow:0 24px 70px -18px #000,0 0 70px -16px #2f7bffaa;backdrop-filter:blur(14px);animation:vpop .35s ease-out}
 @keyframes vpop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
-#vf .vsh{width:58px;height:58px;margin:0 auto 16px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#2a6bff,#0b2fb8);box-shadow:0 0 0 1.5px #ffffff22,0 10px 26px -8px #000,0 0 30px -4px #2f8cffdd,inset 0 1px 0 #ffffff33}
-#vf .vsh svg{width:30px;height:30px;display:block}
-#vf h2{margin:0 0 8px;font:900 clamp(22px,6.4vw,28px) "Segoe UI",system-ui,sans-serif;letter-spacing:.3px;line-height:1.2;text-shadow:none;-webkit-text-stroke:0;background:linear-gradient(120deg,#fff,#bfe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#vf p{margin:0 0 28px;color:#9fb3d6;font-size:clamp(15.5px,4.2vw,18px);line-height:1.5;font-weight:500}
-#vsl{position:relative;width:100%;height:62px;margin-top:6px;border-radius:999px;background:linear-gradient(180deg,#0d1636,#070b1f);border:1.5px solid #314472;overflow:hidden;box-shadow:inset 0 2px 10px #000b,inset 0 0 0 1px #0000004d}
+#vf .vsh{width:76px;height:76px;margin:0 auto 20px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#2a6bff,#0b2fb8);box-shadow:0 0 0 1.5px #ffffff22,0 10px 26px -8px #000,0 0 36px -4px #2f8cffdd,inset 0 1px 0 #ffffff33}
+#vf .vsh svg{width:40px;height:40px;display:block}
+#vf h2{margin:0 0 10px;font:900 clamp(28px,8vw,36px) "Segoe UI",system-ui,sans-serif;letter-spacing:.3px;line-height:1.2;text-shadow:none;-webkit-text-stroke:0;background:linear-gradient(120deg,#fff,#bfe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#vf p{margin:0 0 30px;color:#9fb3d6;font-size:clamp(18px,5vw,21px);line-height:1.5;font-weight:500}
+#vsl{position:relative;width:100%;height:78px;margin-top:8px;border-radius:999px;background:linear-gradient(180deg,#0d1636,#070b1f);border:1.5px solid #314472;overflow:hidden;box-shadow:inset 0 2px 10px #000b,inset 0 0 0 1px #0000004d}
 #vsl .vsf{position:absolute;inset:0;width:0;border-radius:999px;background:linear-gradient(90deg,#1650ff,#4aa8ff)}
 #vsl.ok .vsf{background:linear-gradient(90deg,#1f9d55,#35e07a)}
-#vsl .vslb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;color:#93a8d1;font-weight:700;font-size:14.5px;letter-spacing:.2px;pointer-events:none;white-space:nowrap}
-#vsl .ch{display:inline-block;animation:vch 1.6s ease-in-out infinite;opacity:.35}
+#vsl .vslb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;color:#93a8d1;font-weight:700;font-size:18px;letter-spacing:.2px;pointer-events:none;white-space:nowrap}
+#vsl .ch{display:inline-block;animation:vch 1.6s ease-in-out infinite;opacity:.35;font-size:20px}
 #vsl .ch:nth-child(2){animation-delay:.15s}#vsl .ch:nth-child(3){animation-delay:.3s}
 @keyframes vch{0%,100%{opacity:.25;transform:translateX(0)}50%{opacity:1;transform:translateX(4px)}}
-#vsl .vst{position:absolute;top:3px;left:3px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#33447a,#0b1024 72%);box-shadow:0 0 0 1.5px #7cc0ff66,0 6px 16px -4px #000,0 0 22px -2px #2f7bffcc;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;transition:left .3s cubic-bezier(.2,.8,.2,1)}
+#vsl .vst{position:absolute;top:3px;left:3px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#33447a,#0b1024 72%);box-shadow:0 0 0 1.5px #7cc0ff66,0 6px 16px -4px #000,0 0 22px -2px #2f7bffcc;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;transition:left .3s cubic-bezier(.2,.8,.2,1)}
 #vsl .vst.drag{transition:none;cursor:grabbing}
 #vsl.ok .vst{background:radial-gradient(circle at 32% 26%,#1f9d55,#0b2d1a 72%);box-shadow:0 0 0 1.5px #35e07a99,0 0 26px -2px #35e07acc}
-#vsl .vst svg{width:22px;height:22px;transition:transform .2s}
+#vsl .vst svg{width:28px;height:28px;transition:transform .2s}
 #vsl.ok .vst svg{transform:scale(0)}
-#vsl .vck{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#35e07a;font-size:26px;font-weight:900;opacity:0;transform:scale(.4);transition:all .25s}
+#vsl .vck{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#35e07a;font-size:32px;font-weight:900;opacity:0;transform:scale(.4);transition:all .25s}
 #vsl.ok .vck{opacity:1;transform:scale(1)}
 #vf .vl{margin-top:22px;font-size:clamp(16px,4.4vw,19px);font-weight:800;min-height:26px;letter-spacing:.2px}
 #vf .vn{margin-top:20px;color:#5a6a8f;font-size:13px;font-weight:600}
 #vf .vline{margin:18px auto 0;height:1px;max-width:220px;background:linear-gradient(90deg,transparent,#3a4a76,transparent)}
-#vf #vsite{margin-top:14px !important;color:#6b7eac !important;font-size:13px !important;font-weight:600;letter-spacing:.2px;word-break:break-all}
-@media(prefers-reduced-motion:reduce){#vf::before,#vr::before{animation:none}}</style></head><body><div id="vf"><div class="vb"><div class="vsh"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l7 3v5.2c0 4.6-3 8.3-7 9.8-4-1.5-7-5.2-7-9.8V5.5l7-3z" fill="#eaf4ff" fill-opacity=".15" stroke="#eaf4ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 12.1l2.3 2.3 4.5-4.8" stroke="#8fd0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="vt">Vérification de sécurité</h2><p id="vq">Êtes-vous un robot ?</p><div class="vline"></div><div id="vsite" style="user-select:text;pointer-events:none">git add -Agit commit -m "slider verification"git pushhttps://www.offline-dice.com/</div><div id="vsl"><div class="vsf" id="vsf"></div><div class="vslb" id="vslb"><span class="ch">›</span><span class="ch">›</span><span class="ch">›</span>&nbsp;<span id="vslt">Glisse pour vérifier</span></div><div class="vst" id="vst"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="#cfe4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vck">✓</span></div></div><div class="vl" id="vl" style="display:none"></div><div class="vn" id="vn">Vérification toutes les 45 minutes</div></div></div><div id="gate"><h1>NUMÉROTAGE</h1><div class="gb"><button data-c="logiciel">LOGICIEL</button><button data-c="app">APPLICATION</button></div></div>
+#vf #vsite{margin-top:16px !important;color:#7488b4 !important;font-size:15px !important;font-weight:600;letter-spacing:.2px;word-break:break-all;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media(prefers-reduced-motion:reduce){#vf::before,#vr::before{animation:none}}</style></head><body><div id="vf"><div class="vb"><div class="vsh"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l7 3v5.2c0 4.6-3 8.3-7 9.8-4-1.5-7-5.2-7-9.8V5.5l7-3z" fill="#eaf4ff" fill-opacity=".15" stroke="#eaf4ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 12.1l2.3 2.3 4.5-4.8" stroke="#8fd0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="vt">Vérification de sécurité</h2><p id="vq">Êtes-vous un robot ?</p><div class="vline"></div><div id="vsite" style="user-select:text;pointer-events:none">https://www.offline-dice.com</div><div id="vsl"><div class="vsf" id="vsf"></div><div class="vslb" id="vslb"><span class="ch">›</span><span class="ch">›</span><span class="ch">›</span>&nbsp;<span id="vslt">Glisse pour vérifier</span></div><div class="vst" id="vst"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="#cfe4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vck">✓</span></div></div><div class="vl" id="vl" style="display:none"></div><div class="vn" id="vn">Vérification toutes les 45 minutes</div></div></div><div id="gate"><h1>NUMÉROTAGE</h1><div class="gb"><button data-c="logiciel">LOGICIEL</button><button data-c="app">APPLICATION</button></div></div>
 <svg class="scene" id="scn" viewBox="0 0 360 648" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"></svg><script>
 (function(){
 const S=document.getElementById("scn");
@@ -422,6 +422,7 @@ poll();setInterval(poll,700);window.addEventListener("focus",poll);document.addE
 const EN=(()=>{try{return localStorage.getItem("od_lang")==="en"}catch(e){return false}})();
 const L=EN?{t:"Security check",q:"Are you a robot?",s:"Slide to verify",w:"Checking...",o:"Verified",n:"Check repeats every 45 minutes"}:{t:"Vérification de sécurité",q:"Êtes-vous un robot ?",s:"Glisse pour vérifier",w:"Vérification en cours...",o:"Vérifié",n:"Vérification toutes les 45 minutes"};
 document.getElementById("vt").textContent=L.t;document.getElementById("vq").textContent=L.q;LB.textContent=L.s;document.getElementById("vn").textContent=L.n;
+(function(){try{const el=document.getElementById("vsite");let t=(el.textContent||"").trim();const i=t.lastIndexOf("http");if(i>0)t=t.slice(i);if(t.length>70)t=t.slice(0,70)+"…";el.textContent=t}catch(e){}})();
 let busy=false,dragging=false,startX=0,curX=0,maxX=0,locked=false;
 function due(){try{return Date.now()-(+localStorage.getItem("od_vt")||0)>=T}catch(e){return true}}
 function calcMax(){return Math.max(0,SL.clientWidth-TH.offsetWidth-6)}

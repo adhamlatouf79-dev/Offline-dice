@@ -7,111 +7,112 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>OFFLINE DICE - Couleurs</title>
 <style>
-:root{--bg1:#0a0a16;--bg2:#1b1033;--card:#14141f;--line:#2b2b3d;--txt:#f4f4ff;--mut:#8b8ba3;--ok:#35e07a;--warn:#ffb020}
+:root{--bg1:#07070f;--bg2:#160d2e;--line:#2b2b44;--txt:#f4f4ff;--mut:#8b8ba8;--ok:#35e07a;--no:#ff3b5c;--warn:#ffb020}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--txt);
- background:radial-gradient(900px 500px at 50% -10%,#3a1d7a55,transparent 60%),radial-gradient(700px 500px at 100% 100%,#0a4a6a44,transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2));
- padding:max(26px,env(safe-area-inset-top)) 20px max(30px,env(safe-area-inset-bottom));user-select:none}
+ background:radial-gradient(800px 460px at 50% -8%,#5b2cc455,transparent 62%),radial-gradient(640px 460px at 100% 100%,#0a6a8a44,transparent 60%),radial-gradient(500px 400px at 0% 70%,#c4287a22,transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2));
+ background-attachment:fixed;padding:max(20px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom));user-select:none}
 .wrap{max-width:520px;margin:0 auto}
-header{text-align:center;margin-bottom:18px}
-h1{margin:0;font-size:34px;font-weight:900;letter-spacing:3px;
- background:linear-gradient(180deg,#fff7a8,#ffc400 55%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 3px 0 #5a2c00)}
-.sub{margin-top:4px;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--mut);font-weight:600}
-.chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut);transition:.3s}
-.chip i{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px var(--warn);transition:.3s}
-.chip.on{color:#c9ffe0;border-color:#1f6a43}
-.chip.on i{background:var(--ok);box-shadow:0 0 12px var(--ok)}
-.power{display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px 0 26px}
-.sw{position:relative;width:190px;height:84px;border-radius:999px;border:0;cursor:pointer;padding:0;
- background:linear-gradient(#2a2a3a,#1b1b28);box-shadow:inset 0 4px 10px #000a,0 0 0 3px #34344a;transition:.35s}
-.sw .lab{position:absolute;top:50%;transform:translateY(-50%);font-weight:900;font-size:26px;letter-spacing:2px;transition:.35s}
-.sw .lab.l{left:26px;color:#06210f;opacity:0}
-.sw .lab.r{right:24px;color:#6a6a82}
-.sw .knob{position:absolute;top:8px;left:8px;width:68px;height:68px;border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#fff,#c8c8d8 60%,#8a8aa0);box-shadow:0 6px 12px #000a;transition:.35s cubic-bezier(.3,1.4,.5,1)}
-.sw.on{background:linear-gradient(#4dff94,#18b857);box-shadow:inset 0 4px 10px #0006,0 0 0 3px #1f9d55,0 0 40px #35e07a77}
-.sw.on .knob{left:calc(100% - 76px)}
-.sw.on .lab.l{opacity:1}.sw.on .lab.r{opacity:0}
-.hint{font-size:13px;color:var(--mut);text-align:center;min-height:18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;transition:.3s}
-.grid.off{opacity:.35;pointer-events:none;filter:saturate(.4)}
-.card{display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.sq{position:relative;aspect-ratio:1;border-radius:22px;background:var(--c);overflow:hidden;
- box-shadow:0 10px 24px -6px var(--c),inset 0 -8px 0 #0003,inset 0 0 0 3px #ffffff55;transition:.3s}
-.sq::before{content:"";position:absolute;left:10%;top:8%;width:55%;height:26%;border-radius:50%;background:linear-gradient(#ffffff88,#fff0);transform:rotate(-12deg)}
-.sq::after{content:"";position:absolute;left:50%;top:50%;width:20%;height:20%;margin:-10%;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0003}
-.nm{text-align:center;font-weight:800;font-size:14px;letter-spacing:2px;color:var(--c);text-shadow:0 2px 0 #000a;-webkit-text-stroke:.6px #0008}
-.box{height:54px;border-radius:16px;border:3px solid #3a3a52;background:#0e0e18;cursor:pointer;position:relative;transition:.2s;box-shadow:inset 0 3px 8px #000a}
-.box:hover{border-color:#6b6b92}
-.box::before,.box::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:5px;margin:-2.5px -15px;border-radius:3px;background:#ff3b4e;opacity:0;transform:rotate(45deg) scale(.3);transition:.2s;box-shadow:0 0 12px #ff3b4eaa}
-.box::after{transform:rotate(-45deg) scale(.3)}
-.card.ex .box{border-color:#ff3b4e;background:#2a0d12}
-.card.ex .box::before{opacity:1;transform:rotate(45deg) scale(1)}
-.card.ex .box::after{opacity:1;transform:rotate(-45deg) scale(1)}
-.card.ex .sq{filter:grayscale(1) brightness(.4);box-shadow:none}
-.card.ex .nm{color:#6d6d86;text-decoration:line-through}
-.sum{margin-top:24px;text-align:center;font-size:15px;font-weight:700;color:#d8d8ee}
-.sum b{color:#ffd400}
-.msg{margin-top:8px;text-align:center;min-height:20px;font-size:13px;color:#ff8a96;font-weight:600}
+header{text-align:center;margin-bottom:10px}
+h1{margin:0;font-size:30px;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#fff7a8,#ffc400 55%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a2c00)}
+.sub{margin-top:2px;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--mut);font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 14px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mut);transition:.3s;backdrop-filter:blur(6px)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px var(--warn);transition:.3s}
+.chip.on{color:#c9ffe0;border-color:#1f6a43}.chip.on i{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.power{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 16px}
+.sw{position:relative;width:132px;height:58px;border-radius:999px;border:0;cursor:pointer;padding:0;background:linear-gradient(#2a2a3a,#1b1b28);box-shadow:inset 0 4px 10px #000a,0 0 0 3px #34344a;transition:.35s}
+.sw .lab{position:absolute;top:50%;transform:translateY(-50%);font-weight:900;font-size:19px;letter-spacing:2px;transition:.35s}
+.sw .lab.l{left:18px;color:#06210f;opacity:0}.sw .lab.r{right:17px;color:#6a6a82}
+.sw .knob{position:absolute;top:6px;left:6px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c8c8d8 60%,#8a8aa0);box-shadow:0 6px 12px #000a;transition:.35s cubic-bezier(.3,1.4,.5,1)}
+.sw.on{background:linear-gradient(#4dff94,#18b857);box-shadow:inset 0 4px 10px #0006,0 0 0 3px #1f9d55,0 0 34px #35e07a77}
+.sw.on .knob{left:calc(100% - 52px)}.sw.on .lab.l{opacity:1}.sw.on .lab.r{opacity:0}
+.hint{font-size:12px;color:var(--mut);text-align:center;min-height:16px}
+.sec{position:relative;margin-top:14px;padding:14px 12px 14px;border-radius:22px;background:linear-gradient(180deg,#ffffff10,#ffffff06);border:1px solid #ffffff1c;box-shadow:0 14px 34px -14px #000c;backdrop-filter:blur(8px);transition:.3s}
+.sec.no{border-color:#ff3b5c44;box-shadow:0 14px 34px -14px #000c,0 0 0 1px #ff3b5c18 inset}
+.sec.yes{border-color:#35e07a44;box-shadow:0 14px 34px -14px #000c,0 0 0 1px #35e07a18 inset}
+.sec.off{opacity:.35;pointer-events:none;filter:saturate(.4)}
+.st{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px;font-weight:900;font-size:19px;letter-spacing:3px;text-transform:uppercase}
+.st .ic{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;font-size:17px;line-height:1}
+.no .st{color:#ffd9df}.no .ic{background:var(--no);color:#fff;box-shadow:0 0 16px #ff3b5c99}
+.yes .st{color:#d8ffe8}.yes .ic{background:var(--ok);color:#052412;box-shadow:0 0 16px #35e07a99;font-weight:900;font-size:13px;width:36px;letter-spacing:0}
+.row6{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.t{position:relative;aspect-ratio:1;border:0;padding:0;cursor:pointer;border-radius:16px;background:var(--c);overflow:hidden;
+ box-shadow:0 8px 18px -6px var(--c),inset 0 -6px 0 #0003,inset 0 0 0 2.5px #ffffff66;transition:transform .15s,filter .25s,box-shadow .25s}
+.t:active{transform:scale(.92)}
+.t::before{content:"";position:absolute;left:10%;top:8%;width:55%;height:26%;border-radius:50%;background:linear-gradient(#ffffff88,#fff0);transform:rotate(-12deg)}
+.t::after{content:"";position:absolute;left:50%;top:50%;width:20%;height:20%;margin:-10%;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0003;transition:.2s}
+.t .m{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:#fff;opacity:0;transform:scale(.3);transition:.2s;text-shadow:0 2px 6px #000b;z-index:2}
+.no .t.on{filter:grayscale(1) brightness(.38);box-shadow:inset 0 0 0 3px var(--no)}
+.no .t.on::after{opacity:0}.no .t.on .m{opacity:1;transform:scale(1);color:var(--no);font-size:34px}
+.yes .t:not(.on){filter:brightness(.55) saturate(.7)}
+.yes .t.on{box-shadow:0 0 0 3px var(--ok),0 0 22px #35e07acc,inset 0 -6px 0 #0003}
+.yes .t.on::after{opacity:0}.yes .t.on .m{opacity:1;transform:scale(1);font-size:15px;letter-spacing:.5px;background:#35e07acc;color:#04200f;inset:auto 5px 5px 5px;height:20px;border-radius:7px;text-shadow:none}
+.t.lock{opacity:.3;pointer-events:none}
+.sum{margin-top:16px;text-align:center;font-size:14px;font-weight:700;color:#d8d8ee;line-height:1.5}
+.sum b{color:#ffd400}.sum .g{color:var(--ok)}
+.msg{margin-top:6px;text-align:center;min-height:18px;font-size:12px;color:#ff8a96;font-weight:600}
 .shake{animation:sh .35s}
 @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.inst{display:none;margin:18px auto 0;padding:10px 20px;border-radius:999px;border:2px solid #3a3a52;background:#14141f;color:#f4f4ff;font:700 14px inherit;cursor:pointer}
-footer{margin-top:22px;text-align:center;font-size:12px;color:#5f5f78}
+.inst{display:none;margin:14px auto 0;padding:9px 18px;border-radius:999px;border:2px solid #3a3a52;background:#14141f;color:#f4f4ff;font:700 13px inherit;cursor:pointer}
+footer{margin-top:14px;text-align:center;font-size:11px;color:#5f5f78}
 #gate{position:fixed;inset:0;z-index:99999;background:#0b0b14;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:system-ui,sans-serif}
 #gate h1{color:#f4f4ff;margin:0;font-size:clamp(26px,7vw,44px);letter-spacing:.12em}
 #gate .gb{display:flex;gap:16px}#gate button{min-width:130px;padding:18px 26px;border-radius:16px;border:2px solid #3a3a52;background:#14141f;color:#f4f4ff;font:800 24px system-ui;cursor:pointer}
-#gate button:active{transform:scale(.96);border-color:#8a1fa8}</style></head><body><div id="gate"><div class="gb"><button id="go">LANCER</button></div></div><div class="wrap">
+#gate button:active{transform:scale(.96);border-color:#8a1fa8}
+@media(min-width:700px){.wrap{max-width:560px}.row6{gap:12px}}
+</style></head><body><div id="gate"><div class="gb"><button id="go">LANCER</button></div></div><div class="wrap">
 <header><h1>OFFLINE DICE</h1><div class="sub" id="sub" style="cursor:pointer">Contrôle des couleurs</div>
  <div class="chip" id="chip"><i></i><span id="chipt">En attente du site...</span></div></header>
 <div class="power"><button class="sw" id="sw" aria-label="On / Off"><span class="lab l">ON</span><span class="lab r">OFF</span><span class="knob"></span></button>
  <div class="hint" id="hint"></div></div>
-<div class="grid" id="grid"></div>
+<div class="sec no" id="secno"><div class="st"><span class="ic">✖</span>NE PAS METTRE</div><div class="row6" id="rno"></div></div>
+<div class="sec yes" id="secyes"><div class="st">À METTRE<span class="ic">OK</span></div><div class="row6" id="ryes"></div></div>
 <div class="sum" id="sum"></div><div class="msg" id="msg"></div>
 <button class="inst" id="inst">Installer l'application</button>
-<footer>Clique la case sous une couleur pour la retirer du site (croix rouge).</footer>
+<footer>Haut : couleurs retirées. Bas : couleurs qui tombent obligatoirement.</footer>
 </div>
 <script>
 const COLORS=[["Red", "ROUGE", "#ff0000"], ["Orange", "ORANGE", "#ffa500"], ["Yellow", "JAUNE", "#ffd800"], ["Green", "VERT", "#1a9b1a"], ["Blue", "BLEU", "#1a1aff"], ["Purple", "VIOLET", "#8a1fa8"]];
-let st={on:true,excluded:[],site:false};
+let st={on:true,excluded:[],force:[],site:false};
 const $=s=>document.querySelector(s);
-const grid=$("#grid");
-grid.innerHTML=COLORS.map(c=>`<div class="card" data-id="${c[0]}" style="--c:${c[2]}"><div class="sq"></div><div class="nm">${c[1]}</div><button class="box" aria-label="Exclure ${c[1]}"></button></div>`).join("");
+const mk=k=>COLORS.map(c=>`<button class="t" data-k="${k}" data-id="${c[0]}" style="--c:${c[2]}" aria-label="${c[1]}"><span class="m">${k==="no"?"✖":"OK"}</span></button>`).join("");
+$("#rno").innerHTML=mk("no");$("#ryes").innerHTML=mk("yes");
 function paint(){
  $("#sw").classList.toggle("on",st.on);
- grid.classList.toggle("off",!st.on);
- $("#hint").textContent=st.on?"Le site utilise tes couleurs.":"Admin coupé : le site utilise toutes les couleurs.";
- document.querySelectorAll(".card").forEach(e=>e.classList.toggle("ex",st.excluded.includes(e.dataset.id)));
- const n=COLORS.length-st.excluded.length;
- $("#sum").innerHTML=st.on?`<b>${n}</b> couleur${n>1?"s":""} active${n>1?"s":""} sur ${COLORS.length}`:"Admin désactivé";
+ $("#secno").classList.toggle("off",!st.on);$("#secyes").classList.toggle("off",!st.on);
+ $("#hint").textContent=st.on?"Le site utilise tes réglages.":"Admin coupé : le site utilise toutes les couleurs.";
+ document.querySelectorAll(".t").forEach(e=>{const id=e.dataset.id;e.classList.toggle("on",(e.dataset.k==="no"?st.excluded:st.force).includes(id))});
+ const n=COLORS.length-st.excluded.length,f=st.force.length;
+ $("#sum").innerHTML=st.on?(f?`<span class="g">${f} couleur${f>1?"s":""} obligatoire${f>1?"s":""}</span>`:`<b>${n}</b> couleur${n>1?"s":""} active${n>1?"s":""} sur ${COLORS.length}`):"Admin désactivé";
  $("#chip").classList.toggle("on",st.site);
  $("#chipt").textContent=st.site?"Site connecté":"En attente du site...";
 }
 function flash(t){const m=$("#msg");m.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>m.textContent="",2200)}
 const K="od_admin";
-function load(){try{const j=JSON.parse(localStorage.getItem(K)||"null");if(j&&Array.isArray(j.excluded))return{on:j.on!==false,excluded:j.excluded.filter(x=>COLORS.some(c=>c[0]===x))}}catch(e){}return{on:true,excluded:[]}}
-function save(){try{localStorage.setItem(K,JSON.stringify({on:st.on,excluded:st.excluded}))}catch(e){}push()}
+function save(){try{localStorage.setItem(K,JSON.stringify({on:st.on,excluded:st.excluded,force:st.force}))}catch(e){}push()}
 const RB="odice-k7q2x9m4";let CH=null,lastPing=0;
 const gate=document.getElementById("gate");function gsync(){gate.style.display=CH?"none":"flex"}
 $("#go").onclick=()=>{CH="app";lastSite=Date.now();gsync();push();rget()};
 function rsend(t,o){try{fetch("https://ntfy.sh/"+t,{method:"POST",body:JSON.stringify(o)}).then(r=>{$("#msg").textContent=r.ok?"":"Relais refusé ("+r.status+") : commande non envoyée"}).catch(()=>{$("#msg").textContent="Pas de connexion : commande non envoyée"})}catch(e){}}
-let lastSite=0;function push(){if(CH)rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded,t:Date.now()})}
+let lastSite=0;function push(){if(CH)rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded,force:st.force,t:Date.now()})}
 async function rget(){if(!CH)return;try{const r=await fetch("https://ntfy.sh/"+RB+"-app-p/json?poll=1&since=latest",{cache:"no-store"});const L=(await r.text()).trim().split("\n").filter(Boolean);for(const l of L){try{const m=JSON.parse(l);if(m.event==="message")lastPing=Math.max(lastPing,m.time*1000)}catch(e){}}}catch(e){}}
 function ping(){let t=0;try{t=+localStorage.getItem("od_ping")||0}catch(e){}st.site=Date.now()-Math.max(t,lastPing)<240000}
-st={on:true,excluded:[],site:false};save();
+st={on:true,excluded:[],force:[],site:false};save();
 $("#sw").onclick=()=>{st.on=!st.on;save();paint()};
-grid.onclick=e=>{
- const card=e.target.closest(".card");if(!card||!e.target.closest(".box"))return;
- const id=card.dataset.id;let ex=st.excluded.slice();
- if(ex.includes(id))ex=ex.filter(x=>x!==id);
- else{
-  if(ex.length>=COLORS.length-1){card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");flash("Garde au moins une couleur active.");return}
-  ex.push(id);
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".t");if(!t)return;
+ const id=t.dataset.id,k=t.dataset.k;let ex=st.excluded.slice(),fo=st.force.slice();
+ if(k==="no"){
+  if(ex.includes(id))ex=ex.filter(x=>x!==id);
+  else{if(ex.length>=COLORS.length-1){t.classList.remove("shake");void t.offsetWidth;t.classList.add("shake");flash("Garde au moins une couleur active.");return}
+   ex.push(id);fo=fo.filter(x=>x!==id)}
+ }else{
+  if(fo.includes(id))fo=fo.filter(x=>x!==id);
+  else{fo.push(id);ex=ex.filter(x=>x!==id)}
  }
- st.excluded=ex;save();paint();
-};
-addEventListener("storage",e=>{if(e.key===K){const l=load();st.on=l.on;st.excluded=l.excluded;paint()}});
+ st.excluded=ex;st.force=fo;save();paint();
+});
 function tick(){ping();paint()}
 gsync();tick();setInterval(tick,1000);rget();setInterval(rget,30000);gsync();
 let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#inst").style.display="block"});

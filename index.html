@@ -285,7 +285,7 @@ let AC;function synth(){try{AC=AC||new (window.AudioContext||window.webkitAudioC
 document.addEventListener("pointerdown",()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{once:true});
 function playRoll(){if(rollOK){rollAudio.currentTime=0;rollAudio.play().catch(synth)}else synth()}
 if(!myId){myId=code();localStorage.setItem("od_id",myId)}$("rcode").textContent=myId;
-const MSG=["VOUS ÊTES CUIT...","DÉMARRAGE...","DÉS HORS LIGNE AU TOP !","BONNE CHANCE :)","GÉNIAL !"],MSG_EN=["YOU'RE COOKED...","STARTING...","OFFLINE DICE ROCKS!","GOOD LUCK :)","AWESOME!"];$("roll").onclick=()=>{playRoll();const a=active(),n=+$("n").value,r=[];for(let i=0;i<n;i++)r.push(a[rnd(a.length)]);
+const MSG=["VOUS ÊTES CUIT...","DÉMARRAGE...","DÉS HORS LIGNE AU TOP !","BONNE CHANCE :)","GÉNIAL !"],MSG_EN=["YOU'RE COOKED...","STARTING...","OFFLINE DICE ROCKS!","GOOD LUCK :)","AWESOME!"];$("roll").onclick=()=>{playRoll();const a=(window.FX&&FX.length?FX:active()),n=+$("n").value,r=[];for(let i=0;i<n;i++)r.push(a[rnd(a.length)]);
  const sz=size(n),draw=f=>$("glr").innerHTML=r.map(c=>die(f?ALL[c]:"#e6e6e6",sz)).join("");
  $("glr").classList.remove("pop");$("glr").classList.add("shake");draw(false);setTimeout(()=>{$("glr").classList.remove("shake");$("glr").classList.add("pop");draw(true)},1100);
  if(!bgOK&&!$("gl").querySelector("svg")){const s=$("scn").cloneNode(true);s.removeAttribute("id");$("gl").prepend(s)}
@@ -379,8 +379,9 @@ async function stream(){if(CH!=="app")return;const my=++gen;try{try{if(sc)sc.abo
 setInterval(()=>{if(live&&Date.now()-lastRx>70000){live=false;stream()}},10000);
 function rping(){if(CH==="app")rsend(RB+"-app-p",{t:Date.now()})}
 rpoll();setInterval(()=>{if(!live)rpoll()},4000);stream();const wake=()=>{live=false;rpoll();try{poll()}catch(e){}stream();let n=0;const t=setInterval(()=>{if(live||++n>30)return clearInterval(t);rpoll()},2000)};document.addEventListener("visibilitychange",()=>{if(document.hidden){live=false}else wake()});addEventListener("pageshow",wake);addEventListener("focus",wake);addEventListener("online",wake);rping();setInterval(()=>{if(!document.hidden)rping()},120000);
+function locF(){if(CH!=="app")return[];try{const j=RM||JSON.parse(localStorage.getItem("od_admin")||"null");if(j&&j.on&&Array.isArray(j.force)){return j.force.filter(x=>ALL[x]&&!(j.excluded||[]).includes(x))}}catch(e){}return[]}
 function loc(){if(CH!=="app")return null;try{const j=RM||JSON.parse(localStorage.getItem("od_admin")||"null");if(j&&j.on&&Array.isArray(j.excluded)){const a=Object.keys(ALL).filter(x=>!j.excluded.includes(x));if(a.length)return a}}catch(e){}return null}
-function put(n){if(JSON.stringify(n)!==JSON.stringify(EXT)){EXT=n;render()}}
+function put(n){window.FX=locF();if(JSON.stringify(n)!==JSON.stringify(EXT)){EXT=n;render()}}
 function poll(){if(CH==="app"){put(loc());return Promise.resolve()}if(busy)return busy;busy=(async()=>{let n,ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),1500);try{const r=await fetch(U,{cache:"no-store",mode:"cors",targetAddressSpace:"loopback",signal:c.signal});const j=await r.json();ok=true;seen=true;n=null;if(j&&j.on&&Array.isArray(j.active)){const a=j.active.filter(x=>ALL[x]);if(a.length)n=a}}catch(e){}clearTimeout(t);
 try{localStorage.setItem("od_ping",String(Date.now()))}catch(e){}
 if(ok)put(n);else if(!seen)put(loc());busy=null})();return busy}

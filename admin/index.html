@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#031238">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -9,7 +9,7 @@
 <style>
 :root{--bg1:#020a1e;--bg2:#06265f;--line:#25457f;--txt:#f2f8ff;--mut:#8fb0dd;--ok:#35e07a;--no:#ff3b5c;--warn:#ffb020}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%}
+html,body{margin:0;min-height:100%;touch-action:manipulation;-webkit-text-size-adjust:100%}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--txt);background:#010615;
  padding:max(20px,env(safe-area-inset-top)) 8px max(26px,env(safe-area-inset-bottom));user-select:none;position:relative;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;
@@ -20,7 +20,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  -webkit-mask-image:radial-gradient(90% 70% at 50% 40%,#000 30%,transparent 100%);mask-image:radial-gradient(90% 70% at 50% 40%,#000 30%,transparent 100%)}
 @keyframes aur{0%{transform:translate3d(-3%,-2%,0) rotate(0deg) scale(1)}50%{transform:translate3d(3%,2%,0) rotate(6deg) scale(1.08)}100%{transform:translate3d(-2%,4%,0) rotate(-5deg) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
-.wrap{max-width:520px;margin:0 auto}
+.wrap{max-width:520px;margin:0 auto;zoom:1.22}
 header{text-align:center;margin-bottom:10px}
 h1{margin:0;font-size:30px;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#ffffff,#9fe3ff 50%,#3d8bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #05256b) drop-shadow(0 0 14px #2f8cff88)}
 .sub{margin-top:2px;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--mut);font-weight:700}
@@ -102,7 +102,7 @@ footer{margin-top:14px;text-align:center;font-size:11px;color:#5f5f78}
 #gchip{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:999px;background:#8cc0ff18;border:1.5px solid #4d8fe088;font-weight:800;font-size:19px;color:#cfe4ff;backdrop-filter:blur(6px)}
 #gchip i{width:15px;height:15px;border-radius:50%;background:#ffb020;box-shadow:0 0 12px #ffb020}
 #gchip.on{color:#c9ffe0;border-color:#1f9d5588}#gchip.on i{background:#35e07a;box-shadow:0 0 14px #35e07a}
-@media(min-width:700px){.wrap{max-width:680px}.row6{grid-template-columns:repeat(3,minmax(0,140px));justify-content:space-between;gap:20px;padding:0 24px}.sec{padding:16px 18px 20px}}
+@media(min-width:700px){.wrap{max-width:680px;zoom:1.3}.row6{grid-template-columns:repeat(3,minmax(0,140px));justify-content:space-between;gap:20px;padding:0 24px}.sec{padding:16px 18px 20px}}
 </style></head><body><div id="gate"><p class="gm">Clique sur <em>LANCER</em> pour te connecter au site</p><p class="gw">⚠️ Vérifie bien que le site est déjà lancé et que <b>APPLICATION</b> est choisi.</p><div class="gc"><button id="go">LANCER</button></div><div id="gchip"><i></i><span id="gct">Site pas encore détecté</span></div></div><div class="wrap">
 <header><h1>OFFLINE DICE</h1><div class="sub" id="sub" style="cursor:pointer">Contrôle des couleurs</div>
  <div class="chip" id="chip"><i></i><span id="chipt">En attente du site...</span></div></header>
@@ -149,7 +149,7 @@ $("#go").onclick=()=>{CH="app";lastSite=Date.now();gsync();push();rget()};
 function rsend(t,o){try{fetch("https://ntfy.sh/"+t,{method:"POST",body:JSON.stringify(o)}).then(r=>{$("#msg").textContent=r.ok?"":"Relais refusé ("+r.status+") : commande non envoyée"}).catch(()=>{$("#msg").textContent="Pas de connexion : commande non envoyée"})}catch(e){}}
 let lastSite=0;function push(){if(CH)rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded,force:st.force,t:Date.now()})}
 async function rget(){try{const r=await fetch("https://ntfy.sh/"+RB+"-app-p/json?poll=1&since=latest",{cache:"no-store"});const L=(await r.text()).trim().split("\n").filter(Boolean);for(const l of L){try{const m=JSON.parse(l);if(m.event==="message")lastPing=Math.max(lastPing,m.time*1000)}catch(e){}}}catch(e){}}
-function ping(){let t=0;try{t=+localStorage.getItem("od_ping")||0}catch(e){}st.site=Date.now()-Math.max(t,lastPing)<160000}
+function ping(){let t=0;try{t=+localStorage.getItem("od_ping")||0}catch(e){}st.site=Date.now()-Math.max(t,lastPing)<240000}
 st={on:true,excluded:[],force:[],site:false};save();
 $("#sw").onclick=()=>{st.on=!st.on;save();paint()};
 document.addEventListener("click",e=>{
@@ -172,4 +172,5 @@ function showI(v){$("#inst").style.display=v?"flex":"none"}
 const doI=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;showI(false)};$("#inst").onclick=doI;
 addEventListener("appinstalled",()=>showI(false));
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
 </script></body></html>

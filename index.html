@@ -384,10 +384,10 @@ const RB="odice-k7q2x9m4";let RM=null,CH=null;try{RM=JSON.parse(localStorage.get
 const gate=document.getElementById("gate");function gsync(){gate.style.display=CH?"none":"flex"}gsync();
 gate.onclick=e=>{const b=e.target.closest("button");if(!b)return;CH=b.dataset.c;gsync();if(CH==="app"){put(loc());rpoll();stream();rping()}else put(null)};
 function rsend(t,o){try{fetch("https://ntfy.sh/"+t,{method:"POST",body:JSON.stringify(o)}).catch(()=>{})}catch(e){}}
-async function rpoll(){if(CH!=="app")return;try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);const r=await fetch("https://ntfy.sh/"+RB+"-app/json?poll=1&since=latest",{cache:"no-store",signal:c.signal});clearTimeout(tm);if(!r.ok)return false;const L=(await r.text()).trim().split("\n").filter(Boolean);let last=null;for(const l of L){try{const m=JSON.parse(l);if(m.event==="message"){const o=JSON.parse(m.message);if(!last||(o.t||0)>=(last.t||0))last=o}}catch(e){}}if(last&&(!RM||(last.t||0)>=(RM.t||0))){RM=last;try{localStorage.setItem("od_rm",JSON.stringify(last))}catch(e){}}lastOk=Date.now();if(!seen)put(loc());return true}catch(e){return false}}
+async function rpoll(){if(CH!=="app")return;try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);const r=await fetch("https://ntfy.sh/"+RB+"-app/json?poll=1&since=latest",{cache:"no-store",signal:c.signal});clearTimeout(tm);if(!r.ok)return false;const L=(await r.text()).trim().split("\n").filter(Boolean);let last=null;for(const l of L){try{const m=JSON.parse(l);if(m.event==="message"){const o=JSON.parse(m.message);if(!last||(o.t||0)>=(last.t||0))last=o}}catch(e){}}if(last&&(!RM||(last.t||0)>=(RM.t||0))){RM=last;try{localStorage.setItem("od_rm",JSON.stringify(last))}catch(e){}if(last.vf&&window.odVFShow)window.odVFShow()}lastOk=Date.now();if(!seen)put(loc());return true}catch(e){return false}}
 async function fresh(ms){const d=Date.now()+ms;while(Date.now()<d){if(await Promise.race([rpoll(),new Promise(r=>setTimeout(()=>r(false),Math.max(300,d-Date.now())))]))return;await new Promise(r=>setTimeout(r,500))}}
 let live=false,lastRx=0,sc=null,gen=0,lastOk=0,bo=1500;
-function apply(m){try{if(m.event!=="message")return;const o=JSON.parse(m.message);if(!RM||(o.t||0)>=(RM.t||0)){RM=o;try{localStorage.setItem("od_rm",JSON.stringify(o))}catch(e){}if(!seen)put(loc())}}catch(e){}}
+function apply(m){try{if(m.event!=="message")return;const o=JSON.parse(m.message);if(!RM||(o.t||0)>=(RM.t||0)){RM=o;try{localStorage.setItem("od_rm",JSON.stringify(o))}catch(e){}if(!seen)put(loc())}if(o.vf&&window.odVFShow)window.odVFShow()}catch(e){}}
 async function stream(){if(CH!=="app")return;const my=++gen;try{try{if(sc)sc.abort()}catch(e){}sc=new AbortController();const r=await fetch("https://ntfy.sh/"+RB+"-app/json?since=latest",{cache:"no-store",signal:sc.signal});if(!r.ok||!r.body)throw 0;lastRx=Date.now();bo=1500;const rd=r.body.getReader(),dc=new TextDecoder();let buf="";for(;;){const q=await rd.read();if(q.done)break;if(my!==gen)break;lastRx=Date.now();lastOk=lastRx;live=true;buf+=dc.decode(q.value,{stream:true});let i;while((i=buf.indexOf("\n"))>=0){const l=buf.slice(0,i).trim();buf=buf.slice(i+1);if(l){try{apply(JSON.parse(l))}catch(e){}}}}}catch(e){}if(my===gen){live=false;bo=Math.min(bo*1.6,15000);setTimeout(stream,bo)}}
 setInterval(()=>{if(live&&Date.now()-lastRx>70000){live=false;stream()}},10000);
 function rping(){if(CH==="app"){try{localStorage.setItem("od_ping",String(Date.now()))}catch(e){}rsend(RB+"-app-p",{t:Date.now()})}}
@@ -408,6 +408,7 @@ document.getElementById("vt").textContent=L.t;document.getElementById("vq").text
 let busy=false;
 function due(){try{return Date.now()-(+localStorage.getItem("od_vt")||0)>=T}catch(e){return true}}
 function show(){if(busy)return;B.className="";document.getElementById("vl").textContent=L.l;V.classList.add("on")}
+window.odVFShow=function(){try{show()}catch(e){}};
 function chk(){if(!V.classList.contains("on")&&due())show()}
 B.onclick=()=>{if(busy)return;busy=true;B.className="go";document.getElementById("vl").textContent=L.w;
  setTimeout(()=>{B.className="ok";document.getElementById("vl").textContent=L.o;

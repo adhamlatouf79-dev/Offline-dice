@@ -123,7 +123,20 @@ body.blur #last .die{filter:blur(4px)}
 </style><style id="gcss">#gate{position:fixed;inset:0;z-index:99999;background:#0b0b14;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:system-ui,sans-serif}
 #gate h1{color:#f4f4ff;margin:0;font-size:clamp(26px,7vw,44px);letter-spacing:.12em}
 #gate .gb{display:flex;gap:16px}#gate button{min-width:130px;padding:18px 26px;border-radius:16px;border:2px solid #3a3a52;background:#14141f;color:#f4f4ff;font:800 24px system-ui;cursor:pointer}
-#gate button:active{transform:scale(.96);border-color:#8a1fa8}</style></head><body><div id="gate"><h1>NUMÉROTAGE</h1><div class="gb"><button data-c="logiciel">LOGICIEL</button><button data-c="app">APPLICATION</button></div></div>
+#gate button:active{transform:scale(.96);border-color:#8a1fa8}</style><style id="vcss">#vf{position:fixed;inset:0;z-index:100001;background:#000;display:none;align-items:center;justify-content:center;padding:22px;font-family:"Segoe UI",system-ui,Roboto,sans-serif;color:#f2f6ff;text-align:center}
+#vf.on{display:flex}
+#vf .vb{width:100%;max-width:460px}
+#vf h2{margin:0 0 8px;font:800 clamp(26px,7vw,34px) "Segoe UI",system-ui,sans-serif;text-shadow:none;-webkit-text-stroke:0;line-height:1.2}
+#vf p{margin:0 0 30px;color:#9fb3d6;font-size:clamp(17px,4.6vw,20px);line-height:1.5;font-weight:500}
+#vr{position:relative;width:170px;height:170px;margin:0 auto;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 32% 26%,#2a3a66,#0e1424 70%);box-shadow:0 0 0 5px #26324f,0 0 60px #2f7bff55,inset 0 0 30px #000;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+#vr:active{transform:scale(.95)}
+#vr .rg{width:78px;height:78px;border-radius:50%;border:7px solid #4a5a82;transition:.3s}
+#vr.go .rg{border-color:#2f7bff44;border-top-color:#4aa8ff;animation:vsp .9s linear infinite}
+#vr.ok .rg{animation:none;border-color:#35e07a;background:#35e07a22}
+#vr.ok .rg::after{content:"✓";display:flex;align-items:center;justify-content:center;height:100%;font-size:44px;color:#35e07a;font-weight:900}
+@keyframes vsp{to{transform:rotate(360deg)}}
+#vf .vl{margin-top:22px;font-size:clamp(18px,5vw,22px);font-weight:700;min-height:28px}
+#vf .vn{margin-top:26px;color:#5a6a8f;font-size:14px}</style></head><body><div id="vf"><div class="vb"><h2 id="vt">Vérification de sécurité</h2><p id="vq">Êtes-vous un robot ? Clique sur le rond pour continuer.</p><div id="vsite" style="margin-top:4px;color:#5a6a8f;font-size:14px;user-select:text;pointer-events:none">SITE_NAME_PLACEHOLDER</div><button id="vr" aria-label="Je ne suis pas un robot"><span class="rg"></span></button><div class="vl" id="vl">Je ne suis pas un robot</div><div class="vn" id="vn">Vérification toutes les 45 minutes</div></div></div><div id="gate"><h1>NUMÉROTAGE</h1><div class="gb"><button data-c="logiciel">LOGICIEL</button><button data-c="app">APPLICATION</button></div></div>
 <svg class="scene" id="scn" viewBox="0 0 360 648" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"></svg><script>
 (function(){
 const S=document.getElementById("scn");
@@ -387,4 +400,18 @@ if(ok)put(n);else if(!seen)put(loc());busy=null})();return busy}
 const b=$("roll"),o=b.onclick;b.onclick=async function(e){if(seen)await Promise.race([poll(),new Promise(r=>setTimeout(r,250))]);else{put(loc());if(CH==="app"&&!live)rpoll()}return o.call(this,e)};
 addEventListener("storage",e=>{if(e.key==="od_admin"&&!seen)put(loc())});
 poll();setInterval(poll,700);window.addEventListener("focus",poll);document.addEventListener("visibilitychange",poll)})();
+</script><script>
+(function(){const V=document.getElementById("vf"),B=document.getElementById("vr"),T=45*60*1000;
+const EN=(()=>{try{return localStorage.getItem("od_lang")==="en"}catch(e){return false}})();
+const L=EN?{t:"Security check",q:"Are you a robot? Tap the circle to continue.",l:"I am not a robot",w:"Checking...",o:"Verified",n:"Check repeats every 45 minutes"}:{t:"Vérification de sécurité",q:"Êtes-vous un robot ? Clique sur le rond pour continuer.",l:"Je ne suis pas un robot",w:"Vérification en cours...",o:"Vérifié",n:"Vérification toutes les 45 minutes"};
+document.getElementById("vt").textContent=L.t;document.getElementById("vq").textContent=L.q;document.getElementById("vl").textContent=L.l;document.getElementById("vn").textContent=L.n;
+let busy=false;
+function due(){try{return Date.now()-(+localStorage.getItem("od_vt")||0)>=T}catch(e){return true}}
+function show(){if(busy)return;B.className="";document.getElementById("vl").textContent=L.l;V.classList.add("on")}
+function chk(){if(!V.classList.contains("on")&&due())show()}
+B.onclick=()=>{if(busy)return;busy=true;B.className="go";document.getElementById("vl").textContent=L.w;
+ setTimeout(()=>{B.className="ok";document.getElementById("vl").textContent=L.o;
+  setTimeout(()=>{try{localStorage.setItem("od_vt",String(Date.now()))}catch(e){}V.classList.remove("on");busy=false},800)},1500)};
+chk();setInterval(chk,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
+})();
 </script></body></html>

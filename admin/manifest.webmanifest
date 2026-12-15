@@ -1,6 +1,6 @@
 {
- "name": "Offline Dice - Couleurs",
- "short_name": "Couleurs",
+ "name": "Color Dice",
+ "short_name": "Color Dice",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

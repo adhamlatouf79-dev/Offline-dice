@@ -123,20 +123,31 @@ body.blur #last .die{filter:blur(4px)}
 </style><style id="gcss">#gate{position:fixed;inset:0;z-index:99999;background:#0b0b14;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:system-ui,sans-serif}
 #gate h1{color:#f4f4ff;margin:0;font-size:clamp(26px,7vw,44px);letter-spacing:.12em}
 #gate .gb{display:flex;gap:16px}#gate button{min-width:130px;padding:18px 26px;border-radius:16px;border:2px solid #3a3a52;background:#14141f;color:#f4f4ff;font:800 24px system-ui;cursor:pointer}
-#gate button:active{transform:scale(.96);border-color:#8a1fa8}</style><style id="vcss">#vf{position:fixed;inset:0;z-index:100001;background:#000;display:none;align-items:center;justify-content:center;padding:22px;font-family:"Segoe UI",system-ui,Roboto,sans-serif;color:#f2f6ff;text-align:center}
+#gate button:active{transform:scale(.96);border-color:#8a1fa8}</style><style id="vcss">#vf{position:fixed;inset:0;z-index:100001;display:none;align-items:center;justify-content:center;padding:22px;font-family:"Segoe UI",system-ui,Roboto,sans-serif;color:#f2f6ff;text-align:center;overflow:hidden;
+ background:#030514}
+#vf::before{content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;background:radial-gradient(38% 30% at 22% 18%,#1f6bffaa,transparent 70%),radial-gradient(32% 28% at 82% 28%,#00d4ff77,transparent 70%),radial-gradient(42% 34% at 55% 92%,#8b3dffaa,transparent 70%);filter:blur(30px);animation:vaur 16s ease-in-out infinite alternate}
+#vf::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(140,190,255,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(140,190,255,.06) 1px,transparent 1px) 0 0/40px 40px;-webkit-mask-image:radial-gradient(85% 65% at 50% 45%,#000 25%,transparent 100%);mask-image:radial-gradient(85% 65% at 50% 45%,#000 25%,transparent 100%)}
+@keyframes vaur{0%{transform:translate(0,0) scale(1)}100%{transform:translate(2%,-2%) scale(1.06)}}
 #vf.on{display:flex}
-#vf .vb{width:100%;max-width:460px}
-#vf h2{margin:0 0 8px;font:800 clamp(26px,7vw,34px) "Segoe UI",system-ui,sans-serif;text-shadow:none;-webkit-text-stroke:0;line-height:1.2}
-#vf p{margin:0 0 30px;color:#9fb3d6;font-size:clamp(17px,4.6vw,20px);line-height:1.5;font-weight:500}
-#vr{position:relative;width:170px;height:170px;margin:0 auto;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 32% 26%,#2a3a66,#0e1424 70%);box-shadow:0 0 0 5px #26324f,0 0 60px #2f7bff55,inset 0 0 30px #000;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+#vf .vb{position:relative;z-index:1;width:100%;max-width:440px;padding:34px 26px 30px;border-radius:28px;background:linear-gradient(165deg,#0d1636ee,#070b1fee);border:1.5px solid #5a8fff55;box-shadow:0 24px 70px -18px #000,0 0 70px -16px #2f7bffaa;backdrop-filter:blur(14px);animation:vpop .35s ease-out}
+@keyframes vpop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+#vf .vsh{width:52px;height:52px;margin:0 auto 14px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(135deg,#1650ff,#0b2fb8);box-shadow:0 0 0 1.5px #7cc0ff55,0 10px 24px -8px #000,0 0 26px -4px #2f8cffcc}
+#vf h2{margin:0 0 8px;font:900 clamp(22px,6.4vw,28px) "Segoe UI",system-ui,sans-serif;letter-spacing:.3px;line-height:1.2;text-shadow:none;-webkit-text-stroke:0;background:linear-gradient(120deg,#fff,#bfe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#vf p{margin:0 0 28px;color:#9fb3d6;font-size:clamp(15.5px,4.2vw,18px);line-height:1.5;font-weight:500}
+#vr{position:relative;width:150px;height:150px;margin:0 auto;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 32% 26%,#2a3a66,#0b1024 70%);box-shadow:0 0 0 1.5px #7cc0ff44,0 0 0 8px #2f7bff14,0 0 60px -6px #2f7bffaa,inset 0 0 26px #000;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+#vr::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid #6fb8ff;opacity:.55;animation:vring 2.4s ease-out infinite}
+@keyframes vring{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.25);opacity:0}}
 #vr:active{transform:scale(.95)}
-#vr .rg{width:78px;height:78px;border-radius:50%;border:7px solid #4a5a82;transition:.3s}
-#vr.go .rg{border-color:#2f7bff44;border-top-color:#4aa8ff;animation:vsp .9s linear infinite}
-#vr.ok .rg{animation:none;border-color:#35e07a;background:#35e07a22}
-#vr.ok .rg::after{content:"✓";display:flex;align-items:center;justify-content:center;height:100%;font-size:44px;color:#35e07a;font-weight:900}
+#vr .rg{width:70px;height:70px;border-radius:50%;border:6px solid #3a4a76;border-top-color:#8cc7ff;transition:.3s}
+#vr.go .rg{animation:vsp .85s linear infinite;border-top-color:#4aa8ff;border-right-color:#4aa8ff55}
+#vr.ok .rg{animation:none;border-color:#35e07a;background:radial-gradient(circle,#35e07a33,transparent 70%)}
+#vr.ok .rg::after{content:"✓";display:flex;align-items:center;justify-content:center;height:100%;font-size:40px;color:#35e07a;font-weight:900;text-shadow:0 0 18px #35e07aaa}
 @keyframes vsp{to{transform:rotate(360deg)}}
-#vf .vl{margin-top:22px;font-size:clamp(18px,5vw,22px);font-weight:700;min-height:28px}
-#vf .vn{margin-top:26px;color:#5a6a8f;font-size:14px}</style></head><body><div id="vf"><div class="vb"><h2 id="vt">Vérification de sécurité</h2><p id="vq">Êtes-vous un robot ? Clique sur le rond pour continuer.</p><div id="vsite" style="margin-top:4px;color:#5a6a8f;font-size:14px;user-select:text;pointer-events:none">SITE_NAME_PLACEHOLDER</div><button id="vr" aria-label="Je ne suis pas un robot"><span class="rg"></span></button><div class="vl" id="vl">Je ne suis pas un robot</div><div class="vn" id="vn">Vérification toutes les 45 minutes</div></div></div><div id="gate"><h1>NUMÉROTAGE</h1><div class="gb"><button data-c="logiciel">LOGICIEL</button><button data-c="app">APPLICATION</button></div></div>
+#vf .vl{margin-top:22px;font-size:clamp(16px,4.4vw,19px);font-weight:800;min-height:26px;letter-spacing:.2px}
+#vf .vn{margin-top:20px;color:#5a6a8f;font-size:13px;font-weight:600}
+#vf .vline{margin:18px auto 0;height:1px;max-width:220px;background:linear-gradient(90deg,transparent,#3a4a76,transparent)}
+#vf #vsite{margin-top:14px !important;color:#6b7eac !important;font-size:13px !important;font-weight:600;letter-spacing:.2px;word-break:break-all}
+@media(prefers-reduced-motion:reduce){#vf::before,#vr::before{animation:none}}</style></head><body><div id="vf"><div class="vb"><div class="vsh">🛡️</div><h2 id="vt">Vérification de sécurité</h2><p id="vq">Êtes-vous un robot ? Clique sur le rond pour continuer.</p><div class="vline"></div><div id="vsite" style="user-select:text;pointer-events:none">SITE_NAME_PLACEHOLDER</div><button id="vr" aria-label="Je ne suis pas un robot"><span class="rg"></span></button><div class="vl" id="vl">Je ne suis pas un robot</div><div class="vn" id="vn">Vérification toutes les 45 minutes</div></div></div><div id="gate"><h1>NUMÉROTAGE</h1><div class="gb"><button data-c="logiciel">LOGICIEL</button><button data-c="app">APPLICATION</button></div></div>
 <svg class="scene" id="scn" viewBox="0 0 360 648" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"></svg><script>
 (function(){
 const S=document.getElementById("scn");

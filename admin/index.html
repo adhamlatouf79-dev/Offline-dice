@@ -9,7 +9,7 @@
 <style>
 :root{--bg1:#020a1e;--bg2:#06265f;--line:#25457f;--txt:#f2f8ff;--mut:#8fb0dd;--ok:#35e07a;--no:#ff3b5c;--warn:#ffb020}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;touch-action:manipulation;-webkit-text-size-adjust:100%}
+html,body{margin:0;min-height:100%;touch-action:pan-y;-webkit-text-size-adjust:100%}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--txt);background:#010615;
  padding:max(20px,env(safe-area-inset-top)) 8px max(26px,env(safe-area-inset-bottom));user-select:none;position:relative;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;
@@ -20,7 +20,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  -webkit-mask-image:radial-gradient(90% 70% at 50% 40%,#000 30%,transparent 100%);mask-image:radial-gradient(90% 70% at 50% 40%,#000 30%,transparent 100%)}
 @keyframes aur{0%{transform:translate3d(-3%,-2%,0) rotate(0deg) scale(1)}50%{transform:translate3d(3%,2%,0) rotate(6deg) scale(1.08)}100%{transform:translate3d(-2%,4%,0) rotate(-5deg) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
-.wrap{max-width:520px;margin:0 auto;zoom:1.22}
+.wrap{max-width:520px;margin:0 auto;zoom:1.22;padding-top:54px}
 header{text-align:center;margin-bottom:10px}
 h1{margin:0;font-size:30px;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#ffffff,#9fe3ff 50%,#3d8bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #05256b) drop-shadow(0 0 14px #2f8cff88)}
 .sub{margin-top:2px;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--mut);font-weight:700}
@@ -110,8 +110,15 @@ footer{margin-top:14px;text-align:center;font-size:11px;color:#5f5f78}
 #modal button{width:100%;padding:16px;border:0;border-radius:16px;cursor:pointer;font:900 22px "Segoe UI",system-ui,sans-serif;letter-spacing:3px;color:#fff;background:linear-gradient(#4a9bff,#1b4fd8);box-shadow:0 0 30px #2f8cff88}
 #modal button:active{transform:scale(.97)}
 @keyframes mpop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+
+#vfb{position:fixed;left:10px;top:max(10px,env(safe-area-inset-top));z-index:500;display:inline-flex;align-items:center;gap:9px;padding:9px 14px 9px 10px;border-radius:999px;border:1.5px solid #7cc0ff55;cursor:pointer;color:#eaf6ff;font:800 12px "Segoe UI",system-ui,sans-serif;letter-spacing:.3px;overflow:hidden;
+ background:linear-gradient(135deg,#1650ff,#0b2fb8) padding-box,linear-gradient(90deg,#00e5ff,#3d8bff,#b06bff,#00e5ff) border-box;background-size:auto,260% 100%;
+ box-shadow:0 0 0 1.5px #ffffff14,0 10px 26px -8px #000,0 0 26px -6px #2f8cffdd;transition:transform .15s;animation:vfbp 5s linear infinite}
+#vfb:active{transform:scale(.94)}
+@keyframes vfbp{to{background-position:0 0,260% 0}}
+#vfb .vi{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9px;background:#ffffff22;font-size:13px;box-shadow:inset 0 0 0 1px #ffffff22}
 @media(min-width:700px){.wrap{max-width:680px;zoom:1.3}.row6{grid-template-columns:repeat(3,minmax(0,140px));justify-content:space-between;gap:20px;padding:0 24px}.sec{padding:16px 18px 20px}}
-</style></head><body><div id="gate"><p class="gm">Clique sur <em>LANCER</em> pour te connecter au site</p><p class="gw">⚠️ Vérifie bien que le site est déjà lancé et que <b>APPLICATION</b> est choisi.</p><div class="gc"><button id="go">LANCER</button></div><div id="gchip"><i></i><span id="gct">Site pas encore détecté</span></div></div><div id="modal"><div class="mb"><div class="mt" id="mt"></div><p id="mx"></p><button id="mok">OK</button></div></div><div class="wrap">
+</style></head><body><button id="vfb"><span class="vi">🛡️</span>Vérification anti-bot</button><div id="gate"><p class="gm">Clique sur <em>LANCER</em> pour te connecter au site</p><p class="gw">⚠️ Vérifie bien que le site est déjà lancé et que <b>APPLICATION</b> est choisi.</p><div class="gc"><button id="go">LANCER</button></div><div id="gchip"><i></i><span id="gct">Site pas encore détecté</span></div></div><div id="modal"><div class="mb"><div class="mt" id="mt"></div><p id="mx"></p><button id="mok">OK</button></div></div><div class="wrap">
 <header><h1>NAZA DICE</h1><div class="sub" id="sub" style="cursor:pointer">Contrôle des couleurs</div>
  <div class="chip" id="chip"><i></i><span id="chipt">En attente du site...</span></div></header>
 <div class="power"><button class="sw" id="sw" aria-label="On / Off"><span class="lab l">ON</span><span class="lab r">OFF</span><span class="knob"></span></button>
@@ -161,10 +168,12 @@ function needInstall(){if(INSTALLED)return false;modal("Information","Veuillez i
 $("#go").onclick=async()=>{await rget();ping();if(!st.site){modal("Erreur",NOSITE);return}CH="app";lastSite=Date.now();gsync();push();rget()};
 function rsend(t,o){try{fetch("https://ntfy.sh/"+t,{method:"POST",body:JSON.stringify(o)}).then(r=>{$("#msg").textContent=r.ok?"":"Relais refusé ("+r.status+") : commande non envoyée"}).catch(()=>{$("#msg").textContent="Pas de connexion : commande non envoyée"})}catch(e){}}
 let lastSite=0;function push(){if(CH)rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded,force:st.force,t:Date.now()})}
+function pushVF(){if(!CH){modal("Information","Connecte-toi au site avant (clique sur LANCER).");return}rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded,force:st.force,t:Date.now(),vf:1});$("#msg")&&($("#msg").textContent="Vérification envoyée au site.")}
 async function rget(){try{const r=await fetch("https://ntfy.sh/"+RB+"-app-p/json?poll=1&since=latest",{cache:"no-store"});const L=(await r.text()).trim().split("\n").filter(Boolean);for(const l of L){try{const m=JSON.parse(l);if(m.event==="message")lastPing=Math.max(lastPing,m.time*1000)}catch(e){}}}catch(e){}}
 function ping(){let t=0;try{t=+localStorage.getItem("od_ping")||0}catch(e){}st.site=Date.now()-Math.max(t,lastPing)<240000}
 st={on:true,excluded:[],force:[],site:false};save();
 $("#sw").onclick=()=>{if(needInstall())return;st.on=!st.on;save();paint()};
+$("#vfb").onclick=()=>{if(needInstall())return;pushVF()};
 document.addEventListener("click",e=>{
  const t=e.target.closest(".t");if(!t)return;if(needInstall())return;
  const id=t.dataset.id,k=t.dataset.k;let ex=st.excluded.slice(),fo=st.force.slice();
@@ -186,4 +195,7 @@ const doI=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}
 addEventListener("appinstalled",()=>showI(false));
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
+document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
+document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+let _lt=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-_lt<320)e.preventDefault();_lt=n},{passive:false});
 </script></body></html>

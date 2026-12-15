@@ -263,7 +263,7 @@ function addHist(r){const row=document.createElement("div");row.className="hr";r
 function dieL(c,s,l){return '<div class="dw">'+die(ALL[c],s)+(l?'<span class="lb" data-c="'+c+'" style="color:'+ALL[c]+';font-size:'+Math.max(10,Math.round(s*.24))+'px">'+FR[c].toUpperCase()+'</span>':"")+'</div>'}
 function colorList(a){const w=a.map(c=>`<span style="color:${ALL[c]}">${c}</span>`);
  return w.length<2?w.join("")+".":w.slice(0,-1).join(", ")+" and "+w[w.length-1]+"."}
-function render(){const a=active();$("poss").innerHTML=(LANG==="en"?"The possible colors are: ":"Les couleurs possibles sont : ")+colorListFr(a);
+function render(){const a=Object.keys(ALL);$("poss").innerHTML=(LANG==="en"?"The possible colors are: ":"Les couleurs possibles sont : ")+colorListFr(a);
  document.querySelector(".cl").innerHTML=colorListFr(a);$("nc").textContent=(LANG==="en"?["","one","two","three","four","five","six"]:["","une","deux","trois","quatre","cinq","six"])[a.length]}
 function fillN(){const v=$("n").value||4;$("n").innerHTML="";for(let i=1;i<=100;i++)$("n").add(new Option(i+(LANG==="en"?(i>1?" DICE":" DIE"):(i>1?" DÉS":" DÉ")),i));$("n").value=v}fillN();$("n").value=4;
 const day=new Date().toISOString().slice(0,10);

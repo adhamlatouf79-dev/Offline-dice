@@ -109,7 +109,7 @@ document.addEventListener("click",e=>{
    ex.push(id);fo=fo.filter(x=>x!==id)}
  }else{
   if(fo.includes(id))fo=fo.filter(x=>x!==id);
-  else{fo.push(id);ex=ex.filter(x=>x!==id)}
+  else{if(fo.length>=4){t.classList.remove("shake");void t.offsetWidth;t.classList.add("shake");flash("4 couleurs maximum à mettre.");return}fo.push(id);ex=ex.filter(x=>x!==id)}
  }
  st.excluded=ex;st.force=fo;save();paint();
 });

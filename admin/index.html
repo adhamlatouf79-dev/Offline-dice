@@ -102,8 +102,16 @@ footer{margin-top:14px;text-align:center;font-size:11px;color:#5f5f78}
 #gchip{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:999px;background:#8cc0ff18;border:1.5px solid #4d8fe088;font-weight:800;font-size:19px;color:#cfe4ff;backdrop-filter:blur(6px)}
 #gchip i{width:15px;height:15px;border-radius:50%;background:#ffb020;box-shadow:0 0 12px #ffb020}
 #gchip.on{color:#c9ffe0;border-color:#1f9d5588}#gchip.on i{background:#35e07a;box-shadow:0 0 14px #35e07a}
+#modal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:22px;background:#010615cc;backdrop-filter:blur(6px)}
+#modal.on{display:flex}
+#modal .mb{width:100%;max-width:480px;padding:26px 22px 22px;border-radius:26px;background:linear-gradient(160deg,#1a3f9a,#0a1d52);border:1.5px solid #7cc0ff88;box-shadow:0 24px 60px -10px #000,0 0 60px -10px #2f8cffaa;text-align:center;font-family:"Segoe UI",system-ui,sans-serif;animation:mpop .25s ease-out}
+#modal .mt{font-weight:900;font-size:22px;letter-spacing:3px;color:#ffd98a;text-transform:uppercase;margin-bottom:12px}
+#modal p{margin:0 0 20px;font-size:19px;line-height:1.5;color:#f2f9ff;font-weight:600}
+#modal button{width:100%;padding:16px;border:0;border-radius:16px;cursor:pointer;font:900 22px "Segoe UI",system-ui,sans-serif;letter-spacing:3px;color:#fff;background:linear-gradient(#4a9bff,#1b4fd8);box-shadow:0 0 30px #2f8cff88}
+#modal button:active{transform:scale(.97)}
+@keyframes mpop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
 @media(min-width:700px){.wrap{max-width:680px;zoom:1.3}.row6{grid-template-columns:repeat(3,minmax(0,140px));justify-content:space-between;gap:20px;padding:0 24px}.sec{padding:16px 18px 20px}}
-</style></head><body><div id="gate"><p class="gm">Clique sur <em>LANCER</em> pour te connecter au site</p><p class="gw">⚠️ Vérifie bien que le site est déjà lancé et que <b>APPLICATION</b> est choisi.</p><div class="gc"><button id="go">LANCER</button></div><div id="gchip"><i></i><span id="gct">Site pas encore détecté</span></div></div><div class="wrap">
+</style></head><body><div id="gate"><p class="gm">Clique sur <em>LANCER</em> pour te connecter au site</p><p class="gw">⚠️ Vérifie bien que le site est déjà lancé et que <b>APPLICATION</b> est choisi.</p><div class="gc"><button id="go">LANCER</button></div><div id="gchip"><i></i><span id="gct">Site pas encore détecté</span></div></div><div id="modal"><div class="mb"><div class="mt" id="mt"></div><p id="mx"></p><button id="mok">OK</button></div></div><div class="wrap">
 <header><h1>OFFLINE DICE</h1><div class="sub" id="sub" style="cursor:pointer">Contrôle des couleurs</div>
  <div class="chip" id="chip"><i></i><span id="chipt">En attente du site...</span></div></header>
 <div class="power"><button class="sw" id="sw" aria-label="On / Off"><span class="lab l">ON</span><span class="lab r">OFF</span><span class="knob"></span></button>
@@ -145,15 +153,20 @@ const K="od_admin";
 function save(){try{localStorage.setItem(K,JSON.stringify({on:st.on,excluded:st.excluded,force:st.force}))}catch(e){}push()}
 const RB="odice-k7q2x9m4";let CH=null,lastPing=0;
 const gate=document.getElementById("gate");function gsync(){gate.style.display=CH?"none":"flex"}
-$("#go").onclick=()=>{CH="app";lastSite=Date.now();gsync();push();rget()};
+const INSTALLED=(()=>{try{return matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches||navigator.standalone===true}catch(e){return false}})();
+function modal(t,x){$("#mt").textContent=t;$("#mx").textContent=x;$("#modal").classList.add("on")}
+$("#mok").onclick=()=>$("#modal").classList.remove("on");
+const NOSITE="Une erreur est survenue. Veuillez vous assurer que vous êtes connecté au site et que vous avez coché la case APPLICATION, sinon fermez le site et relancez-le. Puis refaites le processus.";
+function needInstall(){if(INSTALLED)return false;modal("Information","Veuillez installer l'application.");return true}
+$("#go").onclick=async()=>{await rget();ping();if(!st.site){modal("Erreur",NOSITE);return}CH="app";lastSite=Date.now();gsync();push();rget()};
 function rsend(t,o){try{fetch("https://ntfy.sh/"+t,{method:"POST",body:JSON.stringify(o)}).then(r=>{$("#msg").textContent=r.ok?"":"Relais refusé ("+r.status+") : commande non envoyée"}).catch(()=>{$("#msg").textContent="Pas de connexion : commande non envoyée"})}catch(e){}}
 let lastSite=0;function push(){if(CH)rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded,force:st.force,t:Date.now()})}
 async function rget(){try{const r=await fetch("https://ntfy.sh/"+RB+"-app-p/json?poll=1&since=latest",{cache:"no-store"});const L=(await r.text()).trim().split("\n").filter(Boolean);for(const l of L){try{const m=JSON.parse(l);if(m.event==="message")lastPing=Math.max(lastPing,m.time*1000)}catch(e){}}}catch(e){}}
 function ping(){let t=0;try{t=+localStorage.getItem("od_ping")||0}catch(e){}st.site=Date.now()-Math.max(t,lastPing)<240000}
 st={on:true,excluded:[],force:[],site:false};save();
-$("#sw").onclick=()=>{st.on=!st.on;save();paint()};
+$("#sw").onclick=()=>{if(needInstall())return;st.on=!st.on;save();paint()};
 document.addEventListener("click",e=>{
- const t=e.target.closest(".t");if(!t)return;
+ const t=e.target.closest(".t");if(!t)return;if(needInstall())return;
  const id=t.dataset.id,k=t.dataset.k;let ex=st.excluded.slice(),fo=st.force.slice();
  if(k==="no"){
   if(ex.includes(id))ex=ex.filter(x=>x!==id);

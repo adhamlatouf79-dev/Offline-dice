@@ -433,12 +433,13 @@ function complete(){locked=true;busy=true;setX(maxX);SL.classList.add("ok");LB.t
   setTimeout(()=>{try{localStorage.setItem("od_vt",String(Date.now()))}catch(e){}V.classList.remove("on");busy=false;reset()},800)},1200)}
 function show(){if(busy)return;reset();V.classList.add("on");requestAnimationFrame(()=>{maxX=calcMax()})}
 window.odVFShow=function(){try{show()}catch(e){}};
+try{if(!localStorage.getItem("od_vt"))localStorage.setItem("od_vt",String(Date.now()))}catch(e){}
 function chk(){if(!V.classList.contains("on")&&due())show()}
 function px(e){return e.touches?e.touches[0].clientX:e.clientX}
 TH.addEventListener("pointerdown",e=>{if(locked||busy)return;dragging=true;TH.classList.add("drag");maxX=calcMax();startX=px(e)-curX;e.preventDefault()});
 window.addEventListener("pointermove",e=>{if(!dragging)return;setX(px(e)-startX)});
 window.addEventListener("pointerup",()=>{if(!dragging)return;dragging=false;TH.classList.remove("drag");if(curX>=maxX*0.9)complete();else setX(0)});
 window.addEventListener("resize",()=>{if(!locked)maxX=calcMax()});
-chk();setInterval(chk,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
+setInterval(chk,15000);
 })();
 </script></body></html>

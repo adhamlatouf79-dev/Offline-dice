@@ -135,20 +135,25 @@ body.blur #last .die{filter:blur(4px)}
 #vf .vsh svg{width:30px;height:30px;display:block}
 #vf h2{margin:0 0 8px;font:900 clamp(22px,6.4vw,28px) "Segoe UI",system-ui,sans-serif;letter-spacing:.3px;line-height:1.2;text-shadow:none;-webkit-text-stroke:0;background:linear-gradient(120deg,#fff,#bfe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 #vf p{margin:0 0 28px;color:#9fb3d6;font-size:clamp(15.5px,4.2vw,18px);line-height:1.5;font-weight:500}
-#vr{position:relative;width:150px;height:150px;margin:0 auto;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 32% 26%,#2a3a66,#0b1024 70%);box-shadow:0 0 0 1.5px #7cc0ff44,0 0 0 8px #2f7bff14,0 0 60px -6px #2f7bffaa,inset 0 0 26px #000;display:flex;align-items:center;justify-content:center;transition:transform .15s}
-#vr::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid #6fb8ff;opacity:.55;animation:vring 2.4s ease-out infinite}
-@keyframes vring{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.25);opacity:0}}
-#vr:active{transform:scale(.95)}
-#vr .rg{width:70px;height:70px;border-radius:50%;border:6px solid #3a4a76;border-top-color:#8cc7ff;transition:.3s}
-#vr.go .rg{animation:vsp .85s linear infinite;border-top-color:#4aa8ff;border-right-color:#4aa8ff55}
-#vr.ok .rg{animation:none;border-color:#35e07a;background:radial-gradient(circle,#35e07a33,transparent 70%)}
-#vr.ok .rg::after{content:"✓";display:flex;align-items:center;justify-content:center;height:100%;font-size:40px;color:#35e07a;font-weight:900;text-shadow:0 0 18px #35e07aaa}
-@keyframes vsp{to{transform:rotate(360deg)}}
+#vsl{position:relative;width:100%;height:62px;margin-top:6px;border-radius:999px;background:linear-gradient(180deg,#0d1636,#070b1f);border:1.5px solid #314472;overflow:hidden;box-shadow:inset 0 2px 10px #000b,inset 0 0 0 1px #0000004d}
+#vsl .vsf{position:absolute;inset:0;width:0;border-radius:999px;background:linear-gradient(90deg,#1650ff,#4aa8ff)}
+#vsl.ok .vsf{background:linear-gradient(90deg,#1f9d55,#35e07a)}
+#vsl .vslb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;color:#93a8d1;font-weight:700;font-size:14.5px;letter-spacing:.2px;pointer-events:none;white-space:nowrap}
+#vsl .ch{display:inline-block;animation:vch 1.6s ease-in-out infinite;opacity:.35}
+#vsl .ch:nth-child(2){animation-delay:.15s}#vsl .ch:nth-child(3){animation-delay:.3s}
+@keyframes vch{0%,100%{opacity:.25;transform:translateX(0)}50%{opacity:1;transform:translateX(4px)}}
+#vsl .vst{position:absolute;top:3px;left:3px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#33447a,#0b1024 72%);box-shadow:0 0 0 1.5px #7cc0ff66,0 6px 16px -4px #000,0 0 22px -2px #2f7bffcc;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;transition:left .3s cubic-bezier(.2,.8,.2,1)}
+#vsl .vst.drag{transition:none;cursor:grabbing}
+#vsl.ok .vst{background:radial-gradient(circle at 32% 26%,#1f9d55,#0b2d1a 72%);box-shadow:0 0 0 1.5px #35e07a99,0 0 26px -2px #35e07acc}
+#vsl .vst svg{width:22px;height:22px;transition:transform .2s}
+#vsl.ok .vst svg{transform:scale(0)}
+#vsl .vck{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#35e07a;font-size:26px;font-weight:900;opacity:0;transform:scale(.4);transition:all .25s}
+#vsl.ok .vck{opacity:1;transform:scale(1)}
 #vf .vl{margin-top:22px;font-size:clamp(16px,4.4vw,19px);font-weight:800;min-height:26px;letter-spacing:.2px}
 #vf .vn{margin-top:20px;color:#5a6a8f;font-size:13px;font-weight:600}
 #vf .vline{margin:18px auto 0;height:1px;max-width:220px;background:linear-gradient(90deg,transparent,#3a4a76,transparent)}
 #vf #vsite{margin-top:14px !important;color:#6b7eac !important;font-size:13px !important;font-weight:600;letter-spacing:.2px;word-break:break-all}
-@media(prefers-reduced-motion:reduce){#vf::before,#vr::before{animation:none}}</style></head><body><div id="vf"><div class="vb"><div class="vsh"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l7 3v5.2c0 4.6-3 8.3-7 9.8-4-1.5-7-5.2-7-9.8V5.5l7-3z" fill="#eaf4ff" fill-opacity=".15" stroke="#eaf4ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 12.1l2.3 2.3 4.5-4.8" stroke="#8fd0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="vt">Vérification de sécurité</h2><p id="vq">Êtes-vous un robot ? Clique sur le rond pour continuer.</p><div class="vline"></div><div id="vsite" style="user-select:text;pointer-events:none">git add -Agit commit -m "texte verification"git pushhttps://www.offline-dice.com/</div><button id="vr" aria-label="Je ne suis pas un robot"><span class="rg"></span></button><div class="vl" id="vl">Je ne suis pas un robot</div><div class="vn" id="vn">Vérification toutes les 45 minutes</div></div></div><div id="gate"><h1>NUMÉROTAGE</h1><div class="gb"><button data-c="logiciel">LOGICIEL</button><button data-c="app">APPLICATION</button></div></div>
+@media(prefers-reduced-motion:reduce){#vf::before,#vr::before{animation:none}}</style></head><body><div id="vf"><div class="vb"><div class="vsh"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l7 3v5.2c0 4.6-3 8.3-7 9.8-4-1.5-7-5.2-7-9.8V5.5l7-3z" fill="#eaf4ff" fill-opacity=".15" stroke="#eaf4ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 12.1l2.3 2.3 4.5-4.8" stroke="#8fd0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="vt">Vérification de sécurité</h2><p id="vq">Êtes-vous un robot ?</p><div class="vline"></div><div id="vsite" style="user-select:text;pointer-events:none">git add -Agit commit -m "slider verification"git pushhttps://www.offline-dice.com/</div><div id="vsl"><div class="vsf" id="vsf"></div><div class="vslb" id="vslb"><span class="ch">›</span><span class="ch">›</span><span class="ch">›</span>&nbsp;<span id="vslt">Glisse pour vérifier</span></div><div class="vst" id="vst"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="#cfe4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vck">✓</span></div></div><div class="vl" id="vl" style="display:none"></div><div class="vn" id="vn">Vérification toutes les 45 minutes</div></div></div><div id="gate"><h1>NUMÉROTAGE</h1><div class="gb"><button data-c="logiciel">LOGICIEL</button><button data-c="app">APPLICATION</button></div></div>
 <svg class="scene" id="scn" viewBox="0 0 360 648" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"></svg><script>
 (function(){
 const S=document.getElementById("scn");
@@ -413,18 +418,26 @@ const b=$("roll"),o=b.onclick;b.onclick=async function(e){if(seen)await Promise.
 addEventListener("storage",e=>{if(e.key==="od_admin"&&!seen)put(loc())});
 poll();setInterval(poll,700);window.addEventListener("focus",poll);document.addEventListener("visibilitychange",poll)})();
 </script><script>
-(function(){const V=document.getElementById("vf"),B=document.getElementById("vr"),T=45*60*1000;
+(function(){const V=document.getElementById("vf"),SL=document.getElementById("vsl"),TH=document.getElementById("vst"),FL=document.getElementById("vsf"),LB=document.getElementById("vslt"),T=45*60*1000;
 const EN=(()=>{try{return localStorage.getItem("od_lang")==="en"}catch(e){return false}})();
-const L=EN?{t:"Security check",q:"Are you a robot? Tap the circle to continue.",l:"I am not a robot",w:"Checking...",o:"Verified",n:"Check repeats every 45 minutes"}:{t:"Vérification de sécurité",q:"Êtes-vous un robot ? Clique sur le rond pour continuer.",l:"Je ne suis pas un robot",w:"Vérification en cours...",o:"Vérifié",n:"Vérification toutes les 45 minutes"};
-document.getElementById("vt").textContent=L.t;document.getElementById("vq").textContent=L.q;document.getElementById("vl").textContent=L.l;document.getElementById("vn").textContent=L.n;
-let busy=false;
+const L=EN?{t:"Security check",q:"Are you a robot?",s:"Slide to verify",w:"Checking...",o:"Verified",n:"Check repeats every 45 minutes"}:{t:"Vérification de sécurité",q:"Êtes-vous un robot ?",s:"Glisse pour vérifier",w:"Vérification en cours...",o:"Vérifié",n:"Vérification toutes les 45 minutes"};
+document.getElementById("vt").textContent=L.t;document.getElementById("vq").textContent=L.q;LB.textContent=L.s;document.getElementById("vn").textContent=L.n;
+let busy=false,dragging=false,startX=0,curX=0,maxX=0,locked=false;
 function due(){try{return Date.now()-(+localStorage.getItem("od_vt")||0)>=T}catch(e){return true}}
-function show(){if(busy)return;B.className="";document.getElementById("vl").textContent=L.l;V.classList.add("on")}
+function calcMax(){return Math.max(0,SL.clientWidth-TH.offsetWidth-6)}
+function setX(x){curX=Math.max(0,Math.min(maxX,x));TH.style.left=(3+curX)+"px";FL.style.width=(3+curX+TH.offsetWidth/2)+"px";SL.querySelector(".vslb").style.opacity=Math.max(0,1-curX/(maxX||1)*1.4)}
+function reset(){SL.classList.remove("ok");locked=false;LB.textContent=L.s;maxX=calcMax();setX(0)}
+function complete(){locked=true;busy=true;setX(maxX);SL.classList.add("ok");LB.textContent=L.w;
+ setTimeout(()=>{LB.textContent=L.o;
+  setTimeout(()=>{try{localStorage.setItem("od_vt",String(Date.now()))}catch(e){}V.classList.remove("on");busy=false;reset()},800)},1200)}
+function show(){if(busy)return;reset();V.classList.add("on");requestAnimationFrame(()=>{maxX=calcMax()})}
 window.odVFShow=function(){try{show()}catch(e){}};
 function chk(){if(!V.classList.contains("on")&&due())show()}
-B.onclick=()=>{if(busy)return;busy=true;B.className="go";document.getElementById("vl").textContent=L.w;
- setTimeout(()=>{B.className="ok";document.getElementById("vl").textContent=L.o;
-  setTimeout(()=>{try{localStorage.setItem("od_vt",String(Date.now()))}catch(e){}V.classList.remove("on");busy=false},800)},1500)};
+function px(e){return e.touches?e.touches[0].clientX:e.clientX}
+TH.addEventListener("pointerdown",e=>{if(locked||busy)return;dragging=true;TH.classList.add("drag");maxX=calcMax();startX=px(e)-curX;e.preventDefault()});
+window.addEventListener("pointermove",e=>{if(!dragging)return;setX(px(e)-startX)});
+window.addEventListener("pointerup",()=>{if(!dragging)return;dragging=false;TH.classList.remove("drag");if(curX>=maxX*0.9)complete();else setX(0)});
+window.addEventListener("resize",()=>{if(!locked)maxX=calcMax()});
 chk();setInterval(chk,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
 })();
 </script></body></html>

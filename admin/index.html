@@ -1,23 +1,24 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0a16">
+<meta name="theme-color" content="#031238">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>OFFLINE DICE - Couleurs</title>
 <style>
-:root{--bg1:#07070f;--bg2:#160d2e;--line:#2b2b44;--txt:#f4f4ff;--mut:#8b8ba8;--ok:#35e07a;--no:#ff3b5c;--warn:#ffb020}
+:root{--bg1:#020a1e;--bg2:#06265f;--line:#25457f;--txt:#f2f8ff;--mut:#8fb0dd;--ok:#35e07a;--no:#ff3b5c;--warn:#ffb020}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--txt);
- background:radial-gradient(800px 460px at 50% -8%,#5b2cc455,transparent 62%),radial-gradient(640px 460px at 100% 100%,#0a6a8a44,transparent 60%),radial-gradient(500px 400px at 0% 70%,#c4287a22,transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2));
+ background:radial-gradient(700px 420px at 15% -5%,#1e6bff66,transparent 62%),radial-gradient(620px 460px at 100% 12%,#00c8ff44,transparent 60%),radial-gradient(700px 520px at 50% 108%,#2a4dff55,transparent 62%),
+ linear-gradient(rgba(120,180,255,.06) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(120,180,255,.06) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(165deg,var(--bg1),var(--bg2));
  background-attachment:fixed;padding:max(20px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom));user-select:none}
 .wrap{max-width:520px;margin:0 auto}
 header{text-align:center;margin-bottom:10px}
-h1{margin:0;font-size:30px;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#fff7a8,#ffc400 55%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a2c00)}
+h1{margin:0;font-size:30px;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#ffffff,#9fe3ff 50%,#3d8bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #05256b) drop-shadow(0 0 14px #2f8cff88)}
 .sub{margin-top:2px;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--mut);font-weight:700}
-.chip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 14px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mut);transition:.3s;backdrop-filter:blur(6px)}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 14px;border-radius:999px;background:#8cc0ff14;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mut);transition:.3s;backdrop-filter:blur(6px)}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px var(--warn);transition:.3s}
 .chip.on{color:#c9ffe0;border-color:#1f6a43}.chip.on i{background:var(--ok);box-shadow:0 0 12px var(--ok)}
 .power{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0 8px}
@@ -28,7 +29,7 @@ h1{margin:0;font-size:30px;font-weight:900;letter-spacing:4px;background:linear-
 .sw.on{background:linear-gradient(#4dff94,#18b857);box-shadow:inset 0 4px 10px #0006,0 0 0 3px #1f9d55,0 0 34px #35e07a77}
 .sw.on .knob{left:calc(100% - 52px)}.sw.on .lab.l{opacity:1}.sw.on .lab.r{opacity:0}
 .hint{font-size:12px;color:var(--mut);text-align:center;min-height:16px}
-.sec{position:relative;margin-top:10px;padding:12px 12px 14px;border-radius:22px;background:linear-gradient(180deg,#ffffff10,#ffffff06);border:1px solid #ffffff1c;box-shadow:0 14px 34px -14px #000c;backdrop-filter:blur(8px);transition:.3s}
+.sec{position:relative;margin-top:10px;padding:12px 12px 14px;border-radius:22px;background:linear-gradient(180deg,#a8d0ff1c,#5a9bff0d);border:1px solid #8cc0ff30;box-shadow:0 14px 34px -14px #000c;backdrop-filter:blur(8px);transition:.3s}
 .sec.no{border-color:#ff3b5c44;box-shadow:0 14px 34px -14px #000c,0 0 0 1px #ff3b5c18 inset}
 .sec.yes{border-color:#35e07a44;box-shadow:0 14px 34px -14px #000c,0 0 0 1px #35e07a18 inset}
 .sec.off{opacity:.35;pointer-events:none;filter:saturate(.4)}
@@ -49,6 +50,15 @@ h1{margin:0;font-size:30px;font-weight:900;letter-spacing:4px;background:linear-
 .yes .t.on{box-shadow:0 0 0 3px var(--ok),0 0 22px #35e07acc,inset 0 -6px 0 #0003}
 .yes .t.on::after{opacity:0}.yes .t.on .m{opacity:1;transform:scale(1);font-size:20px;letter-spacing:.5px;background:#35e07acc;color:#04200f;inset:auto 8px 8px 8px;height:28px;border-radius:9px;text-shadow:none}
 .t.lock{opacity:.3;pointer-events:none}
+.ins{margin:18px auto 0;padding:18px 16px 16px;border-radius:24px;background:linear-gradient(160deg,#2a6bff30,#00c8ff14);border:1px solid #6fb2ff55;box-shadow:0 16px 40px -16px #000d,0 0 40px -10px #2f8cff66;backdrop-filter:blur(10px);user-select:text}
+.ins h2{margin:0 0 4px;font-size:17px;font-weight:900;letter-spacing:3px;text-align:center;text-transform:uppercase;color:#eaf5ff}
+.ins .hi{margin:0 0 12px;text-align:center;font-size:14px;color:#a9d2ff}
+.ins ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.ins li{counter-increment:s;position:relative;padding:10px 12px 10px 46px;border-radius:14px;background:#04143a88;border:1px solid #4d8fe033;font-size:14px;line-height:1.45;color:#dcecff}
+.ins li::before{content:counter(s);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#03123a;background:linear-gradient(#bfe6ff,#4aa8ff)}
+.warn{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#ffb02033,#ff6a0022);border:1.5px solid #ffb020aa;color:#fff3d6;font-size:14px;line-height:1.45;box-shadow:0 0 24px -8px #ffb020aa}
+.warn strong{display:block;margin-bottom:4px;color:#ffc84d;font-size:15px;font-weight:900;letter-spacing:2px}
+.ins b{color:#fff}.ins .r{color:#ff8da0;font-weight:800}.ins .g{color:#5dffa0;font-weight:800}
 .sum{margin-top:16px;text-align:center;font-size:14px;font-weight:700;color:#d8d8ee;line-height:1.5}
 .sum b{color:#ffd400}.sum .g{color:var(--ok)}
 .msg{margin-top:6px;text-align:center;min-height:18px;font-size:12px;color:#ff8a96;font-weight:600}
@@ -70,6 +80,16 @@ footer{margin-top:14px;text-align:center;font-size:11px;color:#5f5f78}
 <div class="sec yes" id="secyes"><div class="st">À METTRE<span class="ic">OK</span></div><div class="row6" id="ryes"></div></div>
 <div class="sum" id="sum"></div><div class="msg" id="msg"></div>
 <button class="inst" id="inst">Installer l'application</button>
+<section class="ins"><h2>Instruction d'utilisation</h2><p class="hi">Yo TX (TEYKX) ! Voici comment ça marche, c'est simple 😎</p>
+<div class="warn"><strong>⚠️ IMPORTANT</strong>Pour relier les deux : ouvre l'application sur le <b>téléphone</b> et appuie sur <b>LANCER</b> (démarrer). Ensuite, sur le site, choisis <b>APPLICATION</b>, le bouton du téléphone. Sans ça, rien ne se connecte.</div>
+<ol>
+<li>Ouvre le site et choisis <b>APPLICATION</b> sur la première page.</li>
+<li>Sur ton application, appuie sur <b>LANCER</b>. Quand c'est écrit <b>Site connecté</b> en haut, c'est relié. Ça peut prendre jusqu'à 2 minutes, patiente un peu.</li>
+<li><span class="r">NE PAS METTRE</span> : touche une couleur, elle prend une croix et ne tombera plus. Garde toujours au moins une couleur active.</li>
+<li><span class="g">À METTRE</span> : touche une couleur, elle prend un OK vert et tombera à chaque lancer. Tu peux en mettre <b>4 maximum</b>. Les autres dés prennent d'autres couleurs au hasard.</li>
+<li>L'interrupteur <b>ON / OFF</b> : sur OFF, le site tire toutes les couleurs, comme d'habitude.</li>
+<li>Si tu fermes complètement l'application, tout repart à zéro. Rouvre-la et rappuie sur <b>LANCER</b>.</li>
+</ol></section>
 <footer>Haut : couleurs retirées. Bas : couleurs qui tombent obligatoirement.</footer>
 </div>
 <script>

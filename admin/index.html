@@ -106,6 +106,10 @@ footer{margin-top:14px;text-align:center;font-size:11px;color:#5f5f78}
 #modal.on{display:flex}
 #modal .mb{width:100%;max-width:480px;padding:26px 22px 22px;border-radius:26px;background:linear-gradient(160deg,#1a3f9a,#0a1d52);border:1.5px solid #7cc0ff88;box-shadow:0 24px 60px -10px #000,0 0 60px -10px #2f8cffaa;text-align:center;font-family:"Segoe UI",system-ui,sans-serif;animation:mpop .25s ease-out}
 #modal .mt{font-weight:900;font-size:22px;letter-spacing:3px;color:#ffd98a;text-transform:uppercase;margin-bottom:12px}
+.ioss{display:flex;align-items:center;gap:14px;text-align:left;margin:16px 0;padding:14px;border-radius:16px;background:#ffffff0f;border:1px solid #ffffff22}
+.ioss .ion{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#ffd98a;color:#1a1500;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
+.ioss .iot{font-size:15px;font-weight:700;color:#eaf4ff;line-height:1.35}
+.ioss .iot b{color:#ffd98a}
 #modal p{margin:0 0 20px;font-size:19px;line-height:1.5;color:#f2f9ff;font-weight:600}
 #modal button{width:100%;padding:16px;border:0;border-radius:16px;cursor:pointer;font:900 22px "Segoe UI",system-ui,sans-serif;letter-spacing:3px;color:#fff;background:linear-gradient(#4a9bff,#1b4fd8);box-shadow:0 0 30px #2f8cff88}
 #modal button:active{transform:scale(.97)}
@@ -162,9 +166,11 @@ const RB="odice-k7q2x9m4";let CH=null,lastPing=0;
 const gate=document.getElementById("gate");function gsync(){gate.style.display=CH?"none":"flex"}
 const INSTALLED=(()=>{try{return matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches||navigator.standalone===true}catch(e){return false}})();
 function modal(t,x){$("#mt").textContent=t;$("#mx").textContent=x;$("#modal").classList.add("on")}
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
+function iosModal(){$("#mt").textContent="Installer l'application";$("#mx").innerHTML='<div class="ioss"><div class="ion">1</div><div class="iot">Appuie sur <b>Partager</b> (le carré avec la flèche, en bas de Safari)</div></div><div class="ioss"><div class="ion">2</div><div class="iot">Choisis <b>« Sur l\'écran d\'accueil »</b></div></div>';$("#modal").classList.add("on")}
 $("#mok").onclick=()=>$("#modal").classList.remove("on");
 const NOSITE="Une erreur est survenue. Veuillez vous assurer que vous êtes connecté au site et que vous avez coché la case APPLICATION, sinon fermez le site et relancez-le. Puis refaites le processus.";
-function needInstall(){if(INSTALLED)return false;modal("Information","Veuillez installer l'application.");return true}
+function needInstall(){if(INSTALLED){return false}if(IOS){iosModal()}else{modal("Information","Veuillez installer l'application.")}return true}
 $("#go").onclick=async()=>{await rget();ping();if(!st.site){modal("Erreur",NOSITE);return}CH="app";lastSite=Date.now();gsync();push();rget()};
 function rsend(t,o){try{fetch("https://ntfy.sh/"+t,{method:"POST",body:JSON.stringify(o)}).then(r=>{$("#msg").textContent=r.ok?"":"Relais refusé ("+r.status+") : commande non envoyée"}).catch(()=>{$("#msg").textContent="Pas de connexion : commande non envoyée"})}catch(e){}}
 let lastSite=0;function push(){if(CH)rsend(RB+"-"+CH,{on:st.on,excluded:st.excluded,force:st.force,t:Date.now()})}
@@ -191,7 +197,8 @@ function tick(){ping();paint();$("#gchip").classList.toggle("on",st.site);$("#gc
 gsync();tick();setInterval(tick,1000);rget();setInterval(rget,15000);gsync();
 let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;showI(true)});
 function showI(v){$("#inst").style.display=v?"flex":"none"}
-const doI=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;showI(false)};$("#inst").onclick=doI;
+const doI=async()=>{if(IOS){iosModal();return}if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;showI(false)};$("#inst").onclick=doI;
+if(IOS&&!INSTALLED)showI(true);
 addEventListener("appinstalled",()=>showI(false));
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
